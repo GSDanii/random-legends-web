@@ -1,5 +1,5 @@
 import { screen } from '@testing-library/react';
-import { delay, http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { randomBuild } from '#/test/fixtures';
 import { problem } from '#/test/problem';
@@ -28,12 +28,16 @@ describe('random build', () => {
 
   it('asks only once when pressed twice', async () => {
     const counter = { requests: 0 };
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
     server.use(
       http.get(url, async () => {
         counter.requests += 1;
-        const id = counter.requests === 1 ? 'Ahri' : 'Zed';
-        await delay(50);
-        return HttpResponse.json(randomBuild(id));
+        if (counter.requests === 1) return HttpResponse.json(randomBuild('Ahri'));
+        await held;
+        return HttpResponse.json(randomBuild('Zed'));
       }),
     );
     const { user } = await renderApp('/random-build');
@@ -43,6 +47,9 @@ describe('random build', () => {
 
     expect(another()).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('heading', { level: 1, name: 'Ahri' })).toBeInTheDocument();
+
+    release();
+
     expect(await heading('Zed')).toBeInTheDocument();
     expect(counter.requests).toBe(2);
   });
