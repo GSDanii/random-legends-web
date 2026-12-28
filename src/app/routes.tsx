@@ -82,6 +82,20 @@ export const routes: RouteObject[] = [
                 },
               },
               {
+                path: 'profile/matches/:matchId',
+                lazy: async () => {
+                  const { MatchView } = await import('#/modules/player/ui/views/MatchView');
+                  return { Component: MatchView };
+                },
+              },
+              {
+                path: 'profile/matches/:matchId/players/:number',
+                lazy: async () => {
+                  const { RivalView } = await import('#/modules/player/ui/views/RivalView');
+                  return { Component: RivalView };
+                },
+              },
+              {
                 path: 'community/new',
                 lazy: async () => {
                   const { NewPostView } = await import('#/modules/community/ui/views/NewPostView');

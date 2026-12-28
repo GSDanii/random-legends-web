@@ -2,6 +2,7 @@ import { hashKey, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { RiotAccount, RiotAccountInput } from '#/modules/player/domain/riot-account';
 import {
   accountKey,
+  allMatchDetailsKey,
   allMatchesKey,
   identityOf,
   leaguesKey,
@@ -23,7 +24,12 @@ export function useLinkRiotAccount(onLinked: () => void) {
       await queryClient.resetQueries({ queryKey, exact: true });
       const current = queryClient.getQueryData<RiotAccount | null>(queryKey);
       const identity = current ? hashKey([identityOf(current)]) : null;
-      for (const readKey of [leaguesKey(started.sessionId), allMatchesKey(started.sessionId)]) {
+      const readKeys = [
+        leaguesKey(started.sessionId),
+        allMatchesKey(started.sessionId),
+        allMatchDetailsKey(started.sessionId),
+      ];
+      for (const readKey of readKeys) {
         queryClient.removeQueries({
           queryKey: readKey,
           predicate: (query) => hashKey([query.queryKey[readKey.length]]) !== identity,

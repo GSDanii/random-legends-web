@@ -1,8 +1,9 @@
+import type { Participant } from '#/modules/player/domain/match-detail';
 import type { UserDto } from '#/modules/auth/infra/auth.dto';
 import type { RandomBuildDto } from '#/modules/build/infra/build.dto';
 import type { CommentDto, PostDto } from '#/modules/community/infra/community.dto';
 import type { ChampionDto, ChampionSummaryDto } from '#/modules/champion/infra/champion.dto';
-import type { MatchDto, RiotAccountDto } from '#/modules/player/infra/player.dto';
+import type { MatchDetailDto, MatchDto, RiotAccountDto } from '#/modules/player/infra/player.dto';
 
 export const summary = (id: string, name: string = id): ChampionSummaryDto => ({
   id,
@@ -132,3 +133,35 @@ export const match = (id: string, changes: Partial<MatchDto> = {}): MatchDto => 
 });
 
 export const matchPage = (items: readonly MatchDto[]) => ({ items, page: 1, pageSize: 5 });
+
+export const participant = (number: number, changes: Partial<Participant> = {}): Participant => ({
+  number,
+  team: 100,
+  riotId: { gameName: `Player ${String(number)}`, tagLine: 'TEST' },
+  isYou: false,
+  champion: { id: 'Garen', name: 'Garen', imageUrl: 'https://images.test/Garen.png' },
+  position: 'TOP',
+  win: true,
+  remake: false,
+  kills: 2,
+  deaths: 3,
+  assists: 4,
+  minions: 150,
+  damage: 10_000,
+  gold: 9000,
+  items: [{ id: 1, name: 'Garen Boots', imageUrl: 'https://images.test/item-1.png' }],
+  ...changes,
+});
+
+export const matchDetail = (
+  id: string,
+  participants: readonly Participant[],
+  changes: Partial<MatchDetailDto> = {},
+): MatchDetailDto => ({
+  id,
+  queueId: 420,
+  durationSeconds: 1865,
+  startedAt: '2026-04-15T18:30:00.000Z',
+  participants,
+  ...changes,
+});

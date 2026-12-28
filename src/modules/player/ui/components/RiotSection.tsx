@@ -1,8 +1,8 @@
 import { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRiotAccount } from '#/modules/player/hooks/use-riot-account';
-import { League } from '#/modules/player/ui/components/League';
-import { MatchList } from '#/modules/player/ui/components/MatchList';
+import { AccountLeague } from '#/modules/player/ui/components/AccountLeague';
+import { AccountMatches } from '#/modules/player/ui/components/AccountMatches';
 import { RiotAccountForm } from '#/modules/player/ui/components/RiotAccountForm';
 import { RiotAccountSummary } from '#/modules/player/ui/components/RiotAccountSummary';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
@@ -44,8 +44,8 @@ export function RiotSection() {
     return (
       <div className="flex flex-col gap-8">
         <RiotAccountSummary account={account} onDone={focusHeading} />
-        <League account={account} />
-        <MatchList account={account} />
+        <AccountLeague account={account} />
+        <AccountMatches account={account} />
       </div>
     );
   };

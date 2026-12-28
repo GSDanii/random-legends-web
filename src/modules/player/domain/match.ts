@@ -71,14 +71,21 @@ export interface Match {
 
 export type MatchResult = 'remake' | 'win' | 'loss';
 
-export function resultOf({ remake, win }: Match): MatchResult {
+export function resultOf({ remake, win }: Pick<Match, 'remake' | 'win'>): MatchResult {
   if (remake) return 'remake';
   return win ? 'win' : 'loss';
 }
 
 // Null without deaths, where there is nothing to divide by.
-export const kdaOf = ({ kills, deaths, assists }: Match): number | null =>
+export const kdaOf = ({
+  kills,
+  deaths,
+  assists,
+}: Pick<Match, 'kills' | 'deaths' | 'assists'>): number | null =>
   deaths === 0 ? null : (kills + assists) / deaths;
+
+export const clockOf = (seconds: number): string =>
+  `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`;
 
 export interface MatchMonth {
   readonly key: string;
