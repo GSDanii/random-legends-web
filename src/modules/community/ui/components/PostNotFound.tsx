@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
+import { useDocumentTitle } from '#/shared/hooks/use-document-title';
 import { ButtonLink } from '#/shared/ui/ButtonLink';
 import { Container } from '#/shared/ui/Container';
 
 export function PostNotFound() {
   const { t } = useTranslation('community');
+  useDocumentTitle(t(($) => $.post.notFound));
 
   return (
     <Container>

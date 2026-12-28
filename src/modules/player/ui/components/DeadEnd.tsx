@@ -1,3 +1,4 @@
+import { useDocumentTitle } from '#/shared/hooks/use-document-title';
 import { ButtonLink } from '#/shared/ui/ButtonLink';
 import { Container } from '#/shared/ui/Container';
 
@@ -9,6 +10,8 @@ interface DeadEndProps {
 }
 
 export function DeadEnd({ title, description, to, linkLabel }: DeadEndProps) {
+  useDocumentTitle(title);
+
   return (
     <Container>
       <div className="flex flex-col items-start gap-6 py-12">

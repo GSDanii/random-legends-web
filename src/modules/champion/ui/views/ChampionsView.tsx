@@ -12,6 +12,7 @@ import { ChampionGrid } from '#/modules/champion/ui/components/ChampionGrid';
 import { Pagination } from '#/modules/champion/ui/components/Pagination';
 import { TagFilter } from '#/modules/champion/ui/components/TagFilter';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
+import { useDocumentTitle } from '#/shared/hooks/use-document-title';
 import { Container } from '#/shared/ui/Container';
 import { ErrorState } from '#/shared/ui/ErrorState';
 import { SearchField } from '#/shared/ui/SearchField';
@@ -25,6 +26,8 @@ export function ChampionsView() {
     ...filters,
     pageSize: CHAMPIONS_PER_PAGE,
   });
+  useDocumentTitle(t(($) => $.list.title));
+
   const toFor = (changes: Partial<ChampionFilters>): string =>
     `?${toChampionQuery({ ...filters, page: 1, ...changes })}`;
 

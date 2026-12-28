@@ -10,6 +10,7 @@ import { TagFilter } from '#/modules/champion/ui/components/TagFilter';
 import { toPostBuild } from '#/modules/community/domain/post';
 import { useBuildDraft } from '#/modules/community/hooks/use-build-draft';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
+import { useDocumentTitle } from '#/shared/hooks/use-document-title';
 import { Button } from '#/shared/ui/Button';
 import { ButtonLink } from '#/shared/ui/ButtonLink';
 import { Container } from '#/shared/ui/Container';
@@ -26,6 +27,7 @@ export function RandomBuildView() {
   const splash = champion.data?.skins[0]?.splashUrl;
   const { attach } = useBuildDraft();
   const navigate = useNavigate();
+  useDocumentTitle(t(($) => $.title));
 
   const publish = ({ champion: picked, boots, items }: Build): void => {
     attach(toPostBuild(picked, [boots, ...items]));
