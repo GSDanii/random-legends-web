@@ -1,0 +1,41 @@
+export const API_ERROR_CODES = [
+  'catalog_incomplete',
+  'catalog_not_ready',
+  'catalog_source_unavailable',
+  'champion_not_found',
+  'comment_not_found',
+  'conflict',
+  'email_taken',
+  'invalid_build',
+  'invalid_comment_body',
+  'invalid_credentials',
+  'invalid_cursor',
+  'invalid_email',
+  'invalid_password',
+  'invalid_post_body',
+  'invalid_post_title',
+  'invalid_refresh_token',
+  'invalid_riot_id',
+  'invalid_username',
+  'not_comment_author',
+  'not_post_author',
+  'player_not_found',
+  'post_not_found',
+  'riot_account_not_linked',
+  'riot_unavailable',
+  'unauthenticated',
+  'unknown_champion',
+  'unknown_item',
+  'user_not_found',
+  'username_taken',
+  'validation_failed',
+  'too_many_requests',
+  'network_error',
+  'timeout',
+  'unexpected',
+] as const;
+
+export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
+
+export const isApiErrorCode = (value: string): value is ApiErrorCode =>
+  API_ERROR_CODES.some((code) => code === value);
