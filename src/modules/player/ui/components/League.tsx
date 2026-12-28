@@ -1,19 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import { isTier, QUEUES, type LeagueEntry } from '#/modules/player/domain/league';
-import type { RiotAccount } from '#/modules/player/domain/riot-account';
-import { useRiotLeague } from '#/modules/player/hooks/use-riot-league';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { retryAfterOf } from '#/shared/domain/retry-after-of';
 import { ErrorState } from '#/shared/ui/ErrorState';
 import { Spinner } from '#/shared/ui/Spinner';
 
 interface LeagueProps {
-  readonly account: RiotAccount;
+  readonly entries: readonly LeagueEntry[] | undefined;
+  readonly error: Error | null;
+  readonly onRetry: () => void;
+  readonly headingLevel?: 2 | 3;
 }
 
-export function League({ account }: LeagueProps) {
+export function League({ entries, error, onRetry, headingLevel = 3 }: LeagueProps) {
   const { t } = useTranslation('player');
-  const { entries, error, retry } = useRiotLeague(account);
+  const Title = headingLevel === 2 ? 'h2' : 'h3';
 
   const rank = ({ tier, division, points, wins, losses }: LeagueEntry) => {
     const name = isTier(tier) ? t(($) => $.tiers[tier]) : tier;
@@ -43,7 +44,7 @@ export function League({ account }: LeagueProps) {
         <ErrorState
           code={errorCodeOf(error)}
           retryAfterSeconds={retryAfterOf(error)}
-          onRetry={retry}
+          onRetry={onRetry}
         />
       ) : (
         <Spinner />
@@ -72,7 +73,7 @@ export function League({ account }: LeagueProps) {
 
   return (
     <div>
-      <h3 className="mb-3 text-2xl">{t(($) => $.league.title)}</h3>
+      <Title className="mb-3 text-2xl">{t(($) => $.league.title)}</Title>
       {content()}
     </div>
   );

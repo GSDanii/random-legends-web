@@ -20,3 +20,24 @@ export const leagueKey = (sessionId: string | null, account: RiotAccount) =>
 
 export const matchesKey = (sessionId: string | null, account: RiotAccount, type: MatchType) =>
   [...allMatchesKey(sessionId), identityOf(account), type] as const;
+
+export const allMatchDetailsKey = (sessionId: string | null) =>
+  [...riotKey(sessionId), 'match'] as const;
+
+export const matchKey = (sessionId: string | null, account: RiotAccount, matchId: string) =>
+  [...allMatchDetailsKey(sessionId), identityOf(account), matchId] as const;
+
+export const participantKey = (
+  sessionId: string | null,
+  account: RiotAccount,
+  matchId: string,
+  number: number | null,
+) => [...matchKey(sessionId, account, matchId), 'participants', number] as const;
+
+export const participantMatchesKey = (
+  sessionId: string | null,
+  account: RiotAccount,
+  matchId: string,
+  number: number,
+  type: MatchType,
+) => [...participantKey(sessionId, account, matchId, number), 'matches', type] as const;

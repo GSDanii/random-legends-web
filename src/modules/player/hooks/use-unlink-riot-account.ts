@@ -1,6 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { RiotAccount } from '#/modules/player/domain/riot-account';
-import { accountKey, allMatchesKey, leaguesKey, riotKey } from '#/modules/player/hooks/query-keys';
+import {
+  accountKey,
+  allMatchDetailsKey,
+  allMatchesKey,
+  leaguesKey,
+  riotKey,
+} from '#/modules/player/hooks/query-keys';
 import { unlinkRiotAccount } from '#/modules/player/infra/player-repository';
 import { useSessionId } from '#/shared/hooks/use-session-id';
 
@@ -20,6 +26,7 @@ export function useUnlinkRiotAccount(onUnlinked: () => void) {
       );
       queryClient.removeQueries({ queryKey: leaguesKey(started.sessionId) });
       queryClient.removeQueries({ queryKey: allMatchesKey(started.sessionId) });
+      queryClient.removeQueries({ queryKey: allMatchDetailsKey(started.sessionId) });
       onUnlinked();
     },
   });

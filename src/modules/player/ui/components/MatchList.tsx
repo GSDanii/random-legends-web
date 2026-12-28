@@ -1,8 +1,11 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { groupByMonth, MATCH_TYPES, type MatchType } from '#/modules/player/domain/match';
-import type { RiotAccount } from '#/modules/player/domain/riot-account';
-import { useRiotMatches } from '#/modules/player/hooks/use-riot-matches';
+import {
+  groupByMonth,
+  MATCH_TYPES,
+  type Match,
+  type MatchType,
+} from '#/modules/player/domain/match';
+import type { MatchFeed } from '#/modules/player/hooks/use-match-feed';
 import { MatchCard } from '#/modules/player/ui/components/MatchCard';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { retryAfterOf } from '#/shared/domain/retry-after-of';
@@ -12,15 +15,19 @@ import { LoadMore } from '#/shared/ui/LoadMore';
 import { Spinner } from '#/shared/ui/Spinner';
 
 interface MatchListProps {
-  readonly account: RiotAccount;
+  readonly feed: MatchFeed;
+  readonly type: MatchType;
+  readonly onTypeChange: (type: MatchType) => void;
+  readonly linkTo?: (match: Match) => string;
+  readonly headingLevel?: 2 | 3;
 }
 
-export function MatchList({ account }: MatchListProps) {
+export function MatchList({ feed, type, onTypeChange, linkTo, headingLevel = 3 }: MatchListProps) {
   const { t } = useTranslation('player');
   const { language } = useLanguage();
-  const [type, setType] = useState<MatchType>('ranked');
-  const { matches, error, hasMore, isLoadingMore, loadMoreFailed, loadMore, retry } =
-    useRiotMatches(account, type);
+  const { matches, error, hasMore, isLoadingMore, loadMoreFailed, loadMore, retry } = feed;
+  const Title = headingLevel === 2 ? 'h2' : 'h3';
+  const MonthTitle = headingLevel === 2 ? 'h3' : 'h4';
   const monthFormat = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric' });
 
   const content = () => {
@@ -42,10 +49,12 @@ export function MatchList({ account }: MatchListProps) {
       <>
         {groupByMonth(matches).map((month) => (
           <div key={month.key} className="mb-4">
-            <h4 className="mb-2 font-bold text-muted">{monthFormat.format(month.date)}</h4>
+            <MonthTitle className="mb-2 font-body font-bold text-muted">
+              {monthFormat.format(month.date)}
+            </MonthTitle>
             <ul className="flex flex-col gap-2">
               {month.matches.map((match) => (
-                <MatchCard key={match.id} match={match} />
+                <MatchCard key={match.id} match={match} to={linkTo?.(match)} />
               ))}
             </ul>
           </div>
@@ -65,7 +74,7 @@ export function MatchList({ account }: MatchListProps) {
 
   return (
     <div>
-      <h3 className="mb-3 text-2xl">{t(($) => $.matches.title)}</h3>
+      <Title className="mb-3 text-2xl">{t(($) => $.matches.title)}</Title>
       <div role="group" aria-label={t(($) => $.matches.type)} className="mb-3 flex flex-wrap gap-2">
         {MATCH_TYPES.map((option) => (
           <button
@@ -74,7 +83,7 @@ export function MatchList({ account }: MatchListProps) {
             aria-pressed={option === type}
             className="min-h-11 cursor-pointer border border-line px-4 text-sm font-semibold hover:border-fg aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
             onClick={() => {
-              setType(option);
+              onTypeChange(option);
             }}
           >
             {t(($) => $.types[option])}
