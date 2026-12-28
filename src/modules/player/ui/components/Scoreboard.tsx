@@ -44,7 +44,7 @@ export function Scoreboard({ match }: ScoreboardProps) {
           />
         )}
         <div>
-          <h1 className={`text-6xl ${TEXTS[result ?? 'remake']}`}>{title}</h1>
+          <h1 className={`mb-2 text-6xl ${TEXTS[result ?? 'remake']}`}>{title}</h1>
           <p className="flex flex-wrap gap-x-2 text-muted *:not-first:before:mr-2 *:not-first:before:content-['·']">
             <span>{modeName}</span>
             <span>{clockOf(match.durationSeconds)}</span>

@@ -24,10 +24,11 @@ export function EditPostView() {
   const isFresh = post.data && post.isFetchedAfterMount && !post.error;
   if (isFresh && opened?.id !== post.data.id) setOpened(post.data);
   const editing = opened?.id === id ? opened : null;
-  useDocumentTitle(t(($) => $.form.editTitle));
-
   const isGone = post.error !== null && errorCodeOf(post.error) === 'post_not_found';
-  if (!isPostId(id) || (!editing && isGone)) return <PostNotFound />;
+  const isMissing = !isPostId(id) || (!editing && isGone);
+  useDocumentTitle(isMissing ? null : t(($) => $.form.editTitle));
+
+  if (isMissing) return <PostNotFound />;
 
   const content = () => {
     const error = (editing ? null : post.error) ?? (user.data ? null : user.error);
