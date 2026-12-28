@@ -7,7 +7,7 @@ Legends builds, and a community that shares them.
 Riot account and the pages of its matches and of the players in them work. There is no online demo
 yet: that is what is missing to call it finished.
 
-![Home page with a random champion](docs/screenshots/home.jpg)
+![Home page](docs/screenshots/home.jpg)
 
 | Champion                                             | Random build                                                        |
 | ---------------------------------------------------- | ------------------------------------------------------------------- |
@@ -21,7 +21,7 @@ The players and matches in these captures are invented.
 
 | Page                                        | What it shows                                                             |
 | ------------------------------------------- | ------------------------------------------------------------------------- |
-| `/`                                         | A random champion and this week's free rotation                           |
+| `/`                                         | A random build, this week's free rotation and the latest posts            |
 | `/random-build`                             | A champion with boots and five items, optionally of one type, to share    |
 | `/champions`                                | Catalog with search by name, type filter and pages, all kept in the URL   |
 | `/champions/:id`                            | Lore, tips, skins, level 1 stats, a comparison, favourite and its posts   |
@@ -82,7 +82,9 @@ module that is added.
 - **Errors are translated by `code`.** The text the API sends in `detail` is never shown.
 - **Only reads are retried**, once, after a network error, a timeout or a 5xx.
 - **Translation keys are typed**, so a missing one fails the type check.
-- **Strict Content Security Policy** and self-hosted fonts.
+- **Strict Content Security Policy**, a self-hosted font (Geist) and hand-drawn SVG icons, with no
+  icon library.
+- **One menu.** On a phone the same links become a bottom bar, without a copy of them in the page.
 - **The random build lives in the query cache**, so it survives navigation and a reload draws another.
 - **The stats chart is plain SVG** next to a table with the figures; no chart library.
 - **Posts and comments are shown as text**, never as HTML, and links in them are not turned into links.
@@ -153,7 +155,8 @@ own posts show up.
 The end-to-end tests run [axe](https://github.com/dequelabs/axe-core) on every route, signed in and
 out, at 1280 and 375 px, with its rules for WCAG 2.0, 2.1 and 2.2 levels A and AA, also with form
 errors, a delete confirmation and the pages of what is not found. Other tests sign in and publish with
-the keyboard alone and look for sideways scrolling on a phone.
+the keyboard alone, look for sideways scrolling on a phone and check that the bottom bar does not
+cover the focused element.
 
 This is not a claim of conformance: automated rules cover only part of WCAG, they cannot judge the
 contrast of text over artwork, and no screen reader testing is included.
