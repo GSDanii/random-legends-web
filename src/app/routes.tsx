@@ -44,6 +44,20 @@ export const routes: RouteObject[] = [
             },
           },
           {
+            path: 'community',
+            lazy: async () => {
+              const { PostsView } = await import('#/modules/community/ui/views/PostsView');
+              return { Component: PostsView };
+            },
+          },
+          {
+            path: 'community/:id',
+            lazy: async () => {
+              const { PostView } = await import('#/modules/community/ui/views/PostView');
+              return { Component: PostView };
+            },
+          },
+          {
             path: 'login',
             lazy: async () => {
               const { LoginView } = await import('#/modules/auth/ui/views/LoginView');
@@ -65,6 +79,21 @@ export const routes: RouteObject[] = [
                 lazy: async () => {
                   const { ProfileView } = await import('#/modules/auth/ui/views/ProfileView');
                   return { Component: ProfileView };
+                },
+              },
+              {
+                path: 'community/new',
+                lazy: async () => {
+                  const { NewPostView } = await import('#/modules/community/ui/views/NewPostView');
+                  return { Component: NewPostView };
+                },
+              },
+              {
+                path: 'community/:id/edit',
+                lazy: async () => {
+                  const { EditPostView } =
+                    await import('#/modules/community/ui/views/EditPostView');
+                  return { Component: EditPostView };
                 },
               },
             ],

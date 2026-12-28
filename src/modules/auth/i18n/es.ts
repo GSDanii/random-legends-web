@@ -42,8 +42,6 @@ export const authEs = {
     memberSince: 'Cuenta creada',
     favourites: 'Campeones favoritos',
   },
-  retryAfter_one: 'Vuelve a intentarlo en {{count}} segundo.',
-  retryAfter_other: 'Vuelve a intentarlo en {{count}} segundos.',
   problems,
 };
 

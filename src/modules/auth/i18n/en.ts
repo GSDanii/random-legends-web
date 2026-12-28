@@ -35,8 +35,6 @@ export const authEn: AuthMessages = {
     memberSince: 'Member since',
     favourites: 'Favourite champions',
   },
-  retryAfter_one: 'Try again in {{count}} second.',
-  retryAfter_other: 'Try again in {{count}} seconds.',
   problems: {
     required: 'This field is required.',
     emailFormat: 'Enter a valid email.',

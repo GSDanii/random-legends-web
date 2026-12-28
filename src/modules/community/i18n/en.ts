@@ -1,0 +1,58 @@
+import type { CommunityMessages } from './es';
+
+export const communityEn: CommunityMessages = {
+  list: {
+    title: 'Community',
+    write: 'Write a post',
+    loadMore: 'Load more',
+    empty: 'There are no posts yet.',
+    filtered: 'Only posts with',
+    showAll: 'See all posts',
+    unknownChampion: 'We could not find the champion you want to filter by.',
+  },
+  post: {
+    by: 'By',
+    edited: 'Edited',
+    items: 'Items',
+    build: 'Build',
+    edit: 'Edit',
+    notFound: 'This post does not exist',
+    back: 'Go to the community',
+    gone: 'This post no longer exists.',
+  },
+  comments: {
+    title: 'Comments ({{count}})',
+    empty: 'There are no comments yet.',
+    field: 'Your comment',
+    submit: 'Comment',
+    signIn: 'Sign in to comment',
+    postGone: 'This post no longer exists. Your comment is still here so you can copy it.',
+  },
+  commentCount_one: '{{count}} comment',
+  commentCount_other: '{{count}} comments',
+  confirm: {
+    delete: 'Delete',
+    question: 'Are you sure?',
+    cancel: 'Cancel',
+  },
+  form: {
+    newTitle: 'New post',
+    editTitle: 'Edit post',
+    title: 'Title',
+    body: 'Text',
+    counter: '{{count}} of {{max}}',
+    build: 'Build',
+    removeBuild: 'Remove build',
+    noDraft: 'No build. To attach one, use “Publish this build” on the random build page.',
+    noBuild: 'This post has no build.',
+    publish: 'Publish',
+    save: 'Save changes',
+    notAuthor: 'Only the author can edit this post.',
+    viewPost: 'See the post',
+  },
+  problems: {
+    titleLength: 'The title must have 3 to 120 characters.',
+    bodyLength: 'The text must have 1 to 3000 characters.',
+    commentLength: 'The comment must have 1 to 1000 characters.',
+  },
+};

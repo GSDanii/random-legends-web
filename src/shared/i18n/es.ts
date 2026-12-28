@@ -56,11 +56,14 @@ export const es = {
     loading: 'Cargando',
     retry: 'Reintentar',
     reload: 'Recargar la página',
+    retryAfter_one: 'Vuelve a intentarlo en {{count}} segundo.',
+    retryAfter_other: 'Vuelve a intentarlo en {{count}} segundos.',
   },
   nav: {
     label: 'Principal',
     randomBuild: 'Build al azar',
     champions: 'Campeones',
+    community: 'Comunidad',
   },
   home: {
     pitch: 'Te damos un campeón, unas botas y cinco objetos. Tú pones la partida.',

@@ -11,8 +11,9 @@ export function AccountNav() {
   const { data: user } = useCurrentUser();
   const { signOut, isPending } = useLogout();
 
+  // Takes a row of its own when it does not fit next to the links.
   return (
-    <div className="flex min-w-0 flex-1 items-center justify-end gap-3 md:flex-none md:gap-6">
+    <div className="ml-auto flex max-w-full min-w-0 items-center gap-3 lg:ml-0 lg:gap-6">
       {sessionId === null ? (
         <NavLink to="/login" className={navClassName}>
           {t(($) => $.nav.signIn)}
@@ -20,7 +21,7 @@ export function AccountNav() {
       ) : (
         <>
           <NavLink to="/profile" className={(state) => `min-w-0 ${navClassName(state)}`}>
-            <span className="truncate md:max-w-40">
+            <span className="truncate lg:max-w-40">
               {user?.username ?? t(($) => $.nav.profile)}
             </span>
           </NavLink>

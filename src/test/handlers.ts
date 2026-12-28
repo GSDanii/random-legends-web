@@ -1,5 +1,15 @@
 import { http, HttpResponse } from 'msw';
-import { account, champion, favouritePage, randomBuild, summary, tokens } from './fixtures';
+import {
+  account,
+  champion,
+  cursorPage,
+  favouritePage,
+  post,
+  randomBuild,
+  summary,
+  tokens,
+  uuid,
+} from './fixtures';
 
 // What the API answers unless a test says otherwise.
 export const handlers = [
@@ -26,4 +36,16 @@ export const handlers = [
     '/api/v1/users/me/favourite-champions/:id',
     () => new HttpResponse(null, { status: 204 }),
   ),
+  http.get('/api/v1/posts', () => HttpResponse.json(cursorPage([post(1)]))),
+  http.get<{ id: string }>('/api/v1/posts/:id', ({ params }) =>
+    HttpResponse.json(post(1, { id: params.id })),
+  ),
+  http.get('/api/v1/posts/:id/comments', () => HttpResponse.json(cursorPage([]))),
+  http.post('/api/v1/posts', () => HttpResponse.json({ id: uuid(9) }, { status: 201 })),
+  http.put('/api/v1/posts/:id', () => new HttpResponse(null, { status: 204 })),
+  http.delete('/api/v1/posts/:id', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/v1/posts/:id/comments', () =>
+    HttpResponse.json({ id: uuid(1099) }, { status: 201 }),
+  ),
+  http.delete('/api/v1/comments/:id', () => new HttpResponse(null, { status: 204 })),
 ];

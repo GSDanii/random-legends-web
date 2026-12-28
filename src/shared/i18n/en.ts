@@ -19,11 +19,14 @@ export const en: Messages = {
     loading: 'Loading',
     retry: 'Try again',
     reload: 'Reload page',
+    retryAfter_one: 'Try again in {{count}} second.',
+    retryAfter_other: 'Try again in {{count}} seconds.',
   },
   nav: {
     label: 'Main',
     randomBuild: 'Random build',
     champions: 'Champions',
+    community: 'Community',
   },
   home: {
     pitch: 'We give you a champion, a pair of boots and five items. You bring the game.',

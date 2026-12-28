@@ -6,10 +6,10 @@ import { fieldOf } from '#/modules/auth/domain/field-of';
 import { loginSchema, type Credentials } from '#/modules/auth/domain/forms';
 import { useFieldMessage } from '#/modules/auth/hooks/use-field-message';
 import { useLogin } from '#/modules/auth/hooks/use-login';
-import { FormFailure } from '#/modules/auth/ui/components/FormFailure';
 import { PasswordField } from '#/modules/auth/ui/components/PasswordField';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { Button } from '#/shared/ui/Button';
+import { FormFailure } from '#/shared/ui/FormFailure';
 import { TextField } from '#/shared/ui/TextField';
 
 export function LoginForm() {

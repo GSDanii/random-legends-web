@@ -53,6 +53,7 @@ export const championEn: ChampionMessages = {
     skins: 'Skins',
     notFound: 'Champion not found',
     back: 'See all champions',
+    posts: 'Posts with {{name}}',
   },
   favourite: {
     label: 'Favourite',

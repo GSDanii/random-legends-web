@@ -1,4 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
+import { discardBuildDraft } from '#/modules/community/infra/build-draft-store';
 import { PRIVATE_KEY } from '#/shared/domain/private-key';
 import { followOtherTabs, sessionStore } from '#/shared/infra/session/session-store';
 
@@ -6,8 +7,10 @@ import { followOtherTabs, sessionStore } from '#/shared/infra/session/session-st
 export function connectSession(queryClient: QueryClient): () => void {
   const unfollow = followOtherTabs();
   const unsubscribe = sessionStore.subscribe(({ session }, previous) => {
-    if (session?.id !== previous.session?.id)
-      queryClient.removeQueries({ queryKey: [PRIVATE_KEY] });
+    if (session?.id === previous.session?.id) return;
+    queryClient.removeQueries({ queryKey: [PRIVATE_KEY] });
+    // A build waiting to be published belongs to whoever picked it. Signing in keeps it.
+    if (previous.session) discardBuildDraft();
   });
 
   return () => {
