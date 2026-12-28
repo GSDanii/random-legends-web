@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { usePosts } from '#/modules/community/hooks/use-posts';
-import { LoadMore } from '#/modules/community/ui/components/LoadMore';
+import { LoadMore } from '#/shared/ui/LoadMore';
 import { PostCard } from '#/modules/community/ui/components/PostCard';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { ErrorState } from '#/shared/ui/ErrorState';

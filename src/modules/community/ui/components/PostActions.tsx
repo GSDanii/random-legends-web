@@ -3,8 +3,8 @@ import { useCurrentUser } from '#/modules/auth/hooks/use-current-user';
 import { canDelete, canEdit } from '#/modules/community/domain/permissions';
 import type { Post } from '#/modules/community/domain/post';
 import { useDeletePost } from '#/modules/community/hooks/use-delete-post';
-import { ConfirmDelete } from '#/modules/community/ui/components/ConfirmDelete';
 import { ButtonLink } from '#/shared/ui/ButtonLink';
+import { ConfirmAction } from '#/shared/ui/ConfirmAction';
 
 interface PostActionsProps {
   readonly post: Post;
@@ -24,7 +24,12 @@ export function PostActions({ post }: PostActionsProps) {
           {t(($) => $.post.edit)}
         </ButtonLink>
       )}
-      <ConfirmDelete isPending={isPending} error={error} onConfirm={remove} />
+      <ConfirmAction
+        label={t(($) => $.confirm.delete)}
+        isPending={isPending}
+        error={error}
+        onConfirm={remove}
+      />
     </div>
   );
 }

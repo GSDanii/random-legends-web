@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import type { Cursor, CursorPage } from '#/modules/community/domain/post';
-import { uniqueById } from '#/modules/community/domain/unique-by-id';
+import { uniqueById } from '#/shared/domain/unique-by-id';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 
 const firstPage = (): Cursor => null;

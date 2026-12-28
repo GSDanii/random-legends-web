@@ -4,7 +4,6 @@ export const communityEn: CommunityMessages = {
   list: {
     title: 'Community',
     write: 'Write a post',
-    loadMore: 'Load more',
     empty: 'There are no posts yet.',
     filtered: 'Only posts with',
     showAll: 'See all posts',
@@ -32,8 +31,6 @@ export const communityEn: CommunityMessages = {
   commentCount_other: '{{count}} comments',
   confirm: {
     delete: 'Delete',
-    question: 'Are you sure?',
-    cancel: 'Cancel',
   },
   form: {
     newTitle: 'New post',
