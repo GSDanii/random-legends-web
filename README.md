@@ -3,23 +3,27 @@
 Web client for [Random Legends API](https://github.com/GSDanii/random-legends-api): random League of
 Legends builds, and a community that shares them.
 
-**Status: under construction.** Champions, builds, accounts, favourites, posts and comments work. The
-link to a Riot account and its matches is not built yet.
+**Status: under construction.** Champions, builds, accounts, favourites, posts, comments and a
+linked Riot account work. The page of a match, with everyone who played it, is not built yet.
 
-| Page             | What it shows                                                           |
-| ---------------- | ----------------------------------------------------------------------- |
-| `/`              | A random champion and this week's free rotation                         |
-| `/random-build`  | A champion with boots and five items, optionally of one type, to share  |
-| `/champions`     | Catalog with search by name, type filter and pages, all kept in the URL |
-| `/champions/:id` | Lore, tips, skins, level 1 stats, a comparison, favourite and its posts |
-| `/register`      | New account, signed in right away                                       |
-| `/login`         | Sign in, then back to the page in `?next=` (only pages of this site)    |
-| `/profile`       | Account data and favourite champions; asks to sign in first             |
-| `/community`     | Latest posts, loaded on demand, optionally of one champion              |
-| `/community/:id` | A post with its build and comments; delete for author or administrator  |
+| Page             | What it shows                                                             |
+| ---------------- | ------------------------------------------------------------------------- |
+| `/`              | A random champion and this week's free rotation                           |
+| `/random-build`  | A champion with boots and five items, optionally of one type, to share    |
+| `/champions`     | Catalog with search by name, type filter and pages, all kept in the URL   |
+| `/champions/:id` | Lore, tips, skins, level 1 stats, a comparison, favourite and its posts   |
+| `/register`      | New account, signed in right away                                         |
+| `/login`         | Sign in, then back to the page in `?next=` (only pages of this site)      |
+| `/profile`       | Account data, favourites, and rank and matches of the linked Riot account |
+| `/community`     | Latest posts, loaded on demand, optionally of one champion                |
+| `/community/:id` | A post with its build and comments; delete for author or administrator    |
 
-Writing (`/community/new`) asks to sign in first, and editing (`/community/:id/edit`) is only for the
+The profile and writing (`/community/new`) ask to sign in first, and editing (`/community/:id/edit`) is only for the
 author of the post.
+
+Rank and matches come from Riot, so the API needs [a key](https://github.com/GSDanii/random-legends-api#riot-api-key).
+Without one, only that part of the profile says that it is not available. Riot does not publish the
+matches of every mode, ARAM: Mayhem among them.
 
 ## Getting started
 

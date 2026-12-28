@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '#/modules/auth/hooks/use-current-user';
 import { useLogout } from '#/modules/auth/hooks/use-logout';
 import { FavouriteChampions } from '#/modules/champion/ui/components/FavouriteChampions';
+import { RiotSection } from '#/modules/player/ui/components/RiotSection';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { useDocumentTitle } from '#/shared/hooks/use-document-title';
 import { useLanguage } from '#/shared/hooks/use-language';
@@ -54,6 +55,7 @@ export function ProfileView() {
           {t(($) => $.nav.signOut)}
         </Button>
       </div>
+      <RiotSection />
       <h2 className="mt-10 mb-4 text-4xl">{t(($) => $.profile.favourites)}</h2>
       <FavouriteChampions />
     </Container>

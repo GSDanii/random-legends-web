@@ -10,6 +10,7 @@ import {
   tokens,
   uuid,
 } from './fixtures';
+import { problem } from './problem';
 
 // What the API answers unless a test says otherwise.
 export const handlers = [
@@ -36,6 +37,7 @@ export const handlers = [
     '/api/v1/users/me/favourite-champions/:id',
     () => new HttpResponse(null, { status: 204 }),
   ),
+  http.get('/api/v1/users/me/riot-account', () => problem(404, 'riot_account_not_linked')),
   http.get('/api/v1/posts', () => HttpResponse.json(cursorPage([post(1)]))),
   http.get<{ id: string }>('/api/v1/posts/:id', ({ params }) =>
     HttpResponse.json(post(1, { id: params.id })),

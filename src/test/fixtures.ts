@@ -2,6 +2,7 @@ import type { UserDto } from '#/modules/auth/infra/auth.dto';
 import type { RandomBuildDto } from '#/modules/build/infra/build.dto';
 import type { CommentDto, PostDto } from '#/modules/community/infra/community.dto';
 import type { ChampionDto, ChampionSummaryDto } from '#/modules/champion/infra/champion.dto';
+import type { MatchDto, RiotAccountDto } from '#/modules/player/infra/player.dto';
 
 export const summary = (id: string, name: string = id): ChampionSummaryDto => ({
   id,
@@ -104,3 +105,30 @@ export const cursorPage = <Item>(items: readonly Item[], nextCursor: string | nu
   items,
   nextCursor,
 });
+
+export const riotAccount = (changes: Partial<RiotAccountDto> = {}): RiotAccountDto => ({
+  gameName: 'Faker',
+  tagLine: 'EUW',
+  platform: 'euw1',
+  linkedAt: '2026-04-01T10:00:00.000Z',
+  ...changes,
+});
+
+export const match = (id: string, changes: Partial<MatchDto> = {}): MatchDto => ({
+  id,
+  champion: { id: 'Ahri', name: 'Ahri', imageUrl: 'https://images.test/Ahri.png' },
+  queueId: 420,
+  position: 'MIDDLE',
+  win: true,
+  remake: false,
+  kills: 7,
+  deaths: 2,
+  assists: 9,
+  minions: 201,
+  items: [{ id: 1, name: 'Ahri Boots', imageUrl: 'https://images.test/item-1.png' }],
+  durationSeconds: 1865,
+  startedAt: '2026-04-15T18:30:00.000Z',
+  ...changes,
+});
+
+export const matchPage = (items: readonly MatchDto[]) => ({ items, page: 1, pageSize: 5 });
