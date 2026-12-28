@@ -2,17 +2,17 @@ import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
-import { Button } from '#/shared/ui/Button';
+import { Button } from './Button';
 
-interface ConfirmDeleteProps {
+interface ConfirmActionProps {
+  readonly label: string;
   readonly isPending: boolean;
   readonly error: Error | null;
   readonly onConfirm: () => void;
 }
 
-export function ConfirmDelete({ isPending, error, onConfirm }: ConfirmDeleteProps) {
-  const { t } = useTranslation('community');
-  const { t: tShared } = useTranslation();
+export function ConfirmAction({ label, isPending, error, onConfirm }: ConfirmActionProps) {
+  const { t } = useTranslation();
   const [isAsking, setAsking] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
@@ -32,14 +32,14 @@ export function ConfirmDelete({ isPending, error, onConfirm }: ConfirmDeleteProp
     <div className="flex flex-col items-start gap-2">
       {isAsking ? (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="font-semibold">{t(($) => $.confirm.question)}</p>
+          <p className="font-semibold">{t(($) => $.common.confirmQuestion)}</p>
           <Button
             aria-disabled={isPending}
             onClick={() => {
               if (!isPending) onConfirm();
             }}
           >
-            {t(($) => $.confirm.delete)}
+            {label}
           </Button>
           <button
             ref={cancel}
@@ -49,7 +49,7 @@ export function ConfirmDelete({ isPending, error, onConfirm }: ConfirmDeleteProp
               ask(false);
             }}
           >
-            {t(($) => $.confirm.cancel)}
+            {t(($) => $.common.cancel)}
           </button>
         </div>
       ) : (
@@ -61,12 +61,12 @@ export function ConfirmDelete({ isPending, error, onConfirm }: ConfirmDeleteProp
             ask(true);
           }}
         >
-          {t(($) => $.confirm.delete)}
+          {label}
         </button>
       )}
       {error && (
         <p role="alert" className="font-semibold text-lose">
-          {tShared(($) => $.errors[errorCodeOf(error)])}
+          {t(($) => $.errors[errorCodeOf(error)])}
         </p>
       )}
     </div>

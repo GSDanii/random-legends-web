@@ -7,6 +7,8 @@ import { championEn } from '#/modules/champion/i18n/en';
 import { championEs } from '#/modules/champion/i18n/es';
 import { communityEn } from '#/modules/community/i18n/en';
 import { communityEs } from '#/modules/community/i18n/es';
+import { playerEn } from '#/modules/player/i18n/en';
+import { playerEs } from '#/modules/player/i18n/es';
 import { createI18n } from '#/shared/i18n/create-i18n';
 
 export const createAppI18n = async (): Promise<i18n> =>
@@ -16,11 +18,13 @@ export const createAppI18n = async (): Promise<i18n> =>
       champion: championEs,
       build: buildEs,
       community: communityEs,
+      player: playerEs,
     },
     en: {
       auth: authEn,
       champion: championEn,
       build: buildEn,
       community: communityEn,
+      player: playerEn,
     },
   });

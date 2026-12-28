@@ -1,11 +1,11 @@
 import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PostComment } from '#/modules/community/domain/post';
-import { uniqueById } from '#/modules/community/domain/unique-by-id';
+import { uniqueById } from '#/shared/domain/unique-by-id';
 import { useComments } from '#/modules/community/hooks/use-comments';
 import { CommentForm } from '#/modules/community/ui/components/CommentForm';
 import { CommentItem } from '#/modules/community/ui/components/CommentItem';
-import { LoadMore } from '#/modules/community/ui/components/LoadMore';
+import { LoadMore } from '#/shared/ui/LoadMore';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { withNext } from '#/shared/domain/with-next';
 import { useSessionId } from '#/shared/hooks/use-session-id';

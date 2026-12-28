@@ -10,7 +10,6 @@ export const communityEs = {
   list: {
     title: 'Comunidad',
     write: 'Publicar',
-    loadMore: 'Cargar más',
     empty: 'Todavía no hay publicaciones.',
     filtered: 'Solo publicaciones con',
     showAll: 'Ver todas las publicaciones',
@@ -38,8 +37,6 @@ export const communityEs = {
   commentCount_other: '{{count}} comentarios',
   confirm: {
     delete: 'Borrar',
-    question: '¿Seguro?',
-    cancel: 'Cancelar',
   },
   form: {
     newTitle: 'Nueva publicación',
