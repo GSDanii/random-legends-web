@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs, editor and OS files
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Local AI tooling and working notes
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.claude/
+docs/planes/
+.mcp.json
+
+# Tests
+playwright-report/
+test-results/
