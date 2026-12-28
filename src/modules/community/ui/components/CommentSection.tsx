@@ -53,12 +53,12 @@ export function CommentSection({ postId, count }: CommentSectionProps) {
         />
       );
     }
-    return visible.length === 0 && <p className="py-4">{t(($) => $.comments.empty)}</p>;
+    return visible.length === 0 && <p className="py-3 text-muted">{t(($) => $.comments.empty)}</p>;
   };
 
   return (
-    <section aria-labelledby={headingId} className="mt-10">
-      <h2 id={headingId} ref={heading} tabIndex={-1} className="mb-2 text-4xl">
+    <section aria-labelledby={headingId} className="panel nav:p-6">
+      <h2 id={headingId} ref={heading} tabIndex={-1} className="mb-2">
         {t(($) => $.comments.title, { count })}
       </h2>
       <ul>
@@ -69,7 +69,7 @@ export function CommentSection({ postId, count }: CommentSectionProps) {
       {status()}
       {sessionId === null ? (
         <div className="py-4">
-          <ButtonLink to={withNext('/login', `/community/${postId}`)} variant="outline">
+          <ButtonLink to={withNext('/login', `/community/${postId}`)} variant="secondary">
             {t(($) => $.comments.signIn)}
           </ButtonLink>
         </div>

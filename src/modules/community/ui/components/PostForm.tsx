@@ -125,7 +125,7 @@ export function PostForm({
             <div className="self-stretch">
               <BuildSummary build={build} />
             </div>
-            <Button variant="outline" onClick={removeBuild}>
+            <Button variant="secondary" onClick={removeBuild}>
               {t(($) => $.form.removeBuild)}
             </Button>
           </>

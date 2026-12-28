@@ -13,6 +13,7 @@ export const communityEs = {
     empty: 'Todavía no hay publicaciones.',
     filtered: 'Solo publicaciones con',
     showAll: 'Ver todas las publicaciones',
+    latest: 'Lo último en la comunidad',
     unknownChampion: 'No encontramos el campeón por el que quieres filtrar.',
   },
   post: {

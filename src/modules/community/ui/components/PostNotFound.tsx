@@ -1,18 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { useDocumentTitle } from '#/shared/hooks/use-document-title';
-import { ButtonLink } from '#/shared/ui/ButtonLink';
-import { Container } from '#/shared/ui/Container';
+import { DeadEnd } from '#/shared/ui/DeadEnd';
 
 export function PostNotFound() {
   const { t } = useTranslation('community');
-  useDocumentTitle(t(($) => $.post.notFound));
 
   return (
-    <Container>
-      <div className="flex flex-col items-start gap-6 py-12">
-        <h1 className="text-6xl">{t(($) => $.post.notFound)}</h1>
-        <ButtonLink to="/community">{t(($) => $.post.back)}</ButtonLink>
-      </div>
-    </Container>
+    <DeadEnd title={t(($) => $.post.notFound)} to="/community" linkLabel={t(($) => $.post.back)} />
   );
 }

@@ -3,7 +3,10 @@ import { NavLink } from 'react-router';
 import { useCurrentUser } from '#/modules/auth/hooks/use-current-user';
 import { useLogout } from '#/modules/auth/hooks/use-logout';
 import { useSessionId } from '#/shared/hooks/use-session-id';
-import { navClassName } from '#/shared/ui/nav-class-name';
+import { buttonClassName } from '#/shared/ui/button-class-name';
+
+const linkClassName =
+  'flex min-h-10 min-w-0 items-center rounded-md px-2 text-sm font-semibold text-muted hover:bg-tint hover:text-on-tint';
 
 export function AccountNav() {
   const { t } = useTranslation('auth');
@@ -11,17 +14,16 @@ export function AccountNav() {
   const { data: user } = useCurrentUser();
   const { signOut, isPending } = useLogout();
 
-  // Takes a row of its own when it does not fit next to the links.
   return (
-    <div className="ml-auto flex max-w-full min-w-0 items-center gap-3 lg:ml-0 lg:gap-6">
+    <div className="flex min-w-0 items-center gap-1">
       {sessionId === null ? (
-        <NavLink to="/login" className={navClassName}>
+        <NavLink to="/login" className={buttonClassName('secondary')}>
           {t(($) => $.nav.signIn)}
         </NavLink>
       ) : (
         <>
-          <NavLink to="/profile" className={(state) => `min-w-0 ${navClassName(state)}`}>
-            <span className="truncate lg:max-w-40">
+          <NavLink to="/profile" className={linkClassName}>
+            <span className="max-w-24 truncate nav:max-w-28 full:max-w-40">
               {user?.username ?? t(($) => $.nav.profile)}
             </span>
           </NavLink>
@@ -29,7 +31,7 @@ export function AccountNav() {
             type="button"
             onClick={signOut}
             aria-disabled={isPending}
-            className="min-h-11 shrink-0 cursor-pointer text-sm font-semibold hover:text-accent aria-disabled:cursor-progress aria-disabled:opacity-60"
+            className={`${linkClassName} shrink-0 cursor-pointer aria-disabled:cursor-progress aria-disabled:opacity-60`}
           >
             {t(($) => $.nav.signOut)}
           </button>

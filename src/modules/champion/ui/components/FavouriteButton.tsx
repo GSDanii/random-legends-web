@@ -22,7 +22,7 @@ export function FavouriteButton({ champion }: FavouriteButtonProps) {
 
   if (sessionId === null) {
     return (
-      <ButtonLink to={withNext('/login', `/champions/${champion.id}`)} variant="outline">
+      <ButtonLink to={withNext('/login', `/champions/${champion.id}`)} variant="secondary">
         {t(($) => $.favourite.signIn)}
       </ButtonLink>
     );
@@ -40,14 +40,14 @@ export function FavouriteButton({ champion }: FavouriteButtonProps) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Button
-        variant={isFavourite ? 'primary' : 'outline'}
+        variant={isFavourite ? 'primary' : 'secondary'}
         aria-pressed={isFavourite}
         aria-disabled={isBusy}
         onClick={() => {
           if (!isBusy) toggle(champion, !isFavourite);
         }}
       >
-        <span aria-hidden="true" className="mr-2">
+        <span aria-hidden="true" className="text-base leading-none">
           {isFavourite ? '★' : '☆'}
         </span>
         {t(($) => $.favourite.label)}

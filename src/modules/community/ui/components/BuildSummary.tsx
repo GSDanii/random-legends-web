@@ -13,21 +13,18 @@ export function BuildSummary({ build, linksToChampion = false }: BuildSummaryPro
   const { champion, items } = build;
 
   return (
-    <div className="flex flex-col gap-3 bg-panel p-4">
+    <div className="flex flex-col gap-3 rounded-lg bg-raised p-3.5">
       <div className="flex items-center gap-4">
         <img
           src={champion.imageUrl}
           alt=""
           width={120}
           height={120}
-          className="size-20 shrink-0 border-b-4 border-accent"
+          className="size-14 shrink-0 rounded-md"
         />
-        <p lang="en" className="min-w-0 font-display text-3xl font-black wrap-anywhere">
+        <p lang="en" className="min-w-0 text-lg font-semibold wrap-anywhere">
           {linksToChampion ? (
-            <Link
-              to={`/champions/${champion.id}`}
-              className="inline-flex min-h-11 items-center underline hover:text-accent"
-            >
+            <Link to={`/champions/${champion.id}`} className="text-link">
               {champion.name}
             </Link>
           ) : (
@@ -35,13 +32,10 @@ export function BuildSummary({ build, linksToChampion = false }: BuildSummaryPro
           )}
         </p>
       </div>
-      <ul aria-label={t(($) => $.post.items)} className="grid sm:grid-cols-2 sm:gap-x-4">
+      <ul aria-label={t(($) => $.post.items)} className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
         {items.map((item) => (
-          <li
-            key={item.id}
-            className="flex items-center gap-3 border-t border-line py-2 font-semibold"
-          >
-            <img src={item.imageUrl} alt="" width={64} height={64} className="size-11" />
+          <li key={item.id} className="flex min-w-0 items-center gap-3 font-medium">
+            <img src={item.imageUrl} alt="" width={64} height={64} className="size-10 rounded-sm" />
             <span lang="en" className="min-w-0">
               {item.name}
             </span>

@@ -58,7 +58,11 @@ export function CommentForm({ postId, onAdded }: CommentFormProps) {
   });
 
   return (
-    <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-col gap-3 py-4">
+    <form
+      noValidate
+      onSubmit={(event) => void submit(event)}
+      className="flex flex-col gap-3 border-t border-line pt-4"
+    >
       <TextArea
         label={t(($) => $.comments.field)}
         rows={4}

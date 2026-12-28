@@ -1,6 +1,6 @@
 import { useDocumentTitle } from '#/shared/hooks/use-document-title';
-import { ButtonLink } from '#/shared/ui/ButtonLink';
-import { Container } from '#/shared/ui/Container';
+import { ButtonLink } from './ButtonLink';
+import { Container } from './Container';
 
 interface DeadEndProps {
   readonly title: string;
@@ -14,9 +14,9 @@ export function DeadEnd({ title, description, to, linkLabel }: DeadEndProps) {
 
   return (
     <Container>
-      <div className="flex flex-col items-start gap-6 py-12">
-        <h1 className="text-6xl">{title}</h1>
-        {description !== undefined && <p>{description}</p>}
+      <div className="flex flex-col items-start gap-4 panel p-6 nav:p-8">
+        <h1>{title}</h1>
+        {description !== undefined && <p className="text-muted">{description}</p>}
         <ButtonLink to={to}>{linkLabel}</ButtonLink>
       </div>
     </Container>

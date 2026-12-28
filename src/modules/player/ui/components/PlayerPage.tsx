@@ -3,10 +3,11 @@ import { participantNumberOf, riotIdText } from '#/modules/player/domain/match-d
 import type { RiotAccount } from '#/modules/player/domain/riot-account';
 import { useParticipant } from '#/modules/player/hooks/use-participant';
 import { BackLink } from '#/modules/player/ui/components/BackLink';
-import { DeadEnd } from '#/modules/player/ui/components/DeadEnd';
+import { DeadEnd } from '#/shared/ui/DeadEnd';
 import { League } from '#/modules/player/ui/components/League';
 import { NoRiotAccount } from '#/modules/player/ui/components/NoRiotAccount';
 import { ParticipantMatches } from '#/modules/player/ui/components/ParticipantMatches';
+import { RivalHero } from '#/modules/player/ui/components/RivalHero';
 import { matchPath } from '#/modules/player/ui/paths';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { retryAfterOf } from '#/shared/domain/retry-after-of';
@@ -63,8 +64,13 @@ export function PlayerPage({ account, matchId, playerNumber }: PlayerPageProps) 
     }
     return (
       <>
-        <h1 className="mb-6 text-6xl wrap-anywhere">{riotIdText(participant.riotId)}</h1>
-        <div className="flex flex-col gap-8">
+        <RivalHero
+          account={account}
+          matchId={matchId}
+          number={number}
+          riotId={participant.riotId}
+        />
+        <div className="grid gap-6 full:grid-cols-[20rem_minmax(0,1fr)] full:items-start">
           <League entries={participant.league} error={null} onRetry={retry} headingLevel={2} />
           <ParticipantMatches account={account} matchId={matchId} number={number} />
         </div>
@@ -74,9 +80,7 @@ export function PlayerPage({ account, matchId, playerNumber }: PlayerPageProps) 
 
   return (
     <Container>
-      <div className="mb-4">
-        <BackLink to={matchPath(matchId)}>{t(($) => $.match.backToMatch)}</BackLink>
-      </div>
+      <BackLink to={matchPath(matchId)}>{t(($) => $.match.backToMatch)}</BackLink>
       {content()}
     </Container>
   );

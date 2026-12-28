@@ -22,12 +22,12 @@ export function PostList({ championId }: PostListProps) {
     );
   }
   if (posts.items.length === 0 && !posts.hasMore) {
-    return <p className="py-6 text-lg">{t(($) => $.list.empty)}</p>;
+    return <p className="panel text-muted">{t(($) => $.list.empty)}</p>;
   }
 
   return (
     <>
-      <ul>
+      <ul className="flex flex-col gap-2">
         {posts.items.map((post) => (
           <li key={post.id}>
             <PostCard post={post} />

@@ -38,16 +38,13 @@ export function RiotAccountSummary({ account, onDone }: RiotAccountSummaryProps)
   }
 
   return (
-    <div className="flex flex-col items-start gap-3">
-      <div className="wrap-anywhere">
-        <p className="text-lg font-bold">{`${account.gameName}#${account.tagLine}`}</p>
-        <p className="text-sm text-muted">{t(($) => $.platforms[account.platform])}</p>
-      </div>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="font-semibold">{t(($) => $.platforms[account.platform])}</p>
       <div className="flex flex-wrap items-start gap-3">
         <button
           ref={trigger}
           type="button"
-          className={buttonClassName('outline')}
+          className={buttonClassName('secondary')}
           onClick={() => {
             setChanging(true);
           }}
@@ -61,7 +58,7 @@ export function RiotAccountSummary({ account, onDone }: RiotAccountSummaryProps)
           onConfirm={unlink}
         />
       </div>
-      <p className="text-sm text-muted">{t(($) => $.account.notice)}</p>
+      <p className="w-full text-sm text-muted">{t(($) => $.account.notice)}</p>
     </div>
   );
 }

@@ -18,9 +18,9 @@ export function PostActions({ post }: PostActionsProps) {
   if (!canDelete(user, post.author)) return null;
 
   return (
-    <div className="mt-6 flex flex-wrap items-start gap-4">
+    <div className="mt-5 flex flex-wrap items-start gap-3">
       {canEdit(user, post.author) && (
-        <ButtonLink to={`/community/${post.id}/edit`} variant="outline">
+        <ButtonLink to={`/community/${post.id}/edit`} variant="secondary">
           {t(($) => $.post.edit)}
         </ButtonLink>
       )}

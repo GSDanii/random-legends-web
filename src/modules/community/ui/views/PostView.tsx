@@ -35,32 +35,34 @@ export function PostView() {
 
   return (
     <Container>
-      <div className="mx-auto max-w-3xl pt-4">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
         {/* The page stays, so that a comment being written is not lost. */}
         {isGone && (
-          <p role="alert" className="mb-4 border-l-4 border-lose bg-panel p-4">
+          <p role="alert" className="rounded-lg border border-lose bg-panel p-4">
             {t(($) => $.post.gone)}
           </p>
         )}
-        <article>
-          <h1 className="text-5xl wrap-anywhere sm:text-7xl">{post.title}</h1>
-          <p className="mt-2 flex flex-wrap gap-x-3 text-sm wrap-anywhere text-muted">
-            <span>
-              {t(($) => $.post.by)} {post.author.username}
-            </span>
-            <PostDate date={post.createdAt} />
-            {post.updatedAt.getTime() !== post.createdAt.getTime() && (
-              <span>{t(($) => $.post.edited)}</span>
+        <div className="panel nav:p-6">
+          <article>
+            <h1 className="wrap-anywhere">{post.title}</h1>
+            <p className="mt-2 flex flex-wrap gap-x-3 text-sm wrap-anywhere text-muted">
+              <span>
+                {t(($) => $.post.by)} {post.author.username}
+              </span>
+              <PostDate date={post.createdAt} />
+              {post.updatedAt.getTime() !== post.createdAt.getTime() && (
+                <span>{t(($) => $.post.edited)}</span>
+              )}
+            </p>
+            {post.build && (
+              <section aria-label={t(($) => $.post.build)} className="mt-5">
+                <BuildSummary build={post.build} linksToChampion />
+              </section>
             )}
-          </p>
-          {post.build && (
-            <section aria-label={t(($) => $.post.build)} className="mt-6">
-              <BuildSummary build={post.build} linksToChampion />
-            </section>
-          )}
-          <p className="mt-6 text-lg wrap-anywhere whitespace-pre-wrap">{post.body}</p>
-        </article>
-        <PostActions key={post.id} post={post} />
+            <p className="mt-5 text-base wrap-anywhere whitespace-pre-wrap">{post.body}</p>
+          </article>
+          <PostActions key={post.id} post={post} />
+        </div>
         {/* The key forgets the comments written in another post. */}
         <CommentSection key={`comments-${post.id}`} postId={post.id} count={post.commentCount} />
       </div>

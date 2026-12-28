@@ -7,6 +7,7 @@ export const communityEn: CommunityMessages = {
     empty: 'There are no posts yet.',
     filtered: 'Only posts with',
     showAll: 'See all posts',
+    latest: 'Latest from the community',
     unknownChampion: 'We could not find the champion you want to filter by.',
   },
   post: {

@@ -1,2 +1,2 @@
-export const navClassName = ({ isActive }: { readonly isActive: boolean }): string =>
-  `flex min-h-11 items-center text-sm font-semibold hover:text-accent ${isActive ? 'underline decoration-accent decoration-2 underline-offset-8' : ''}`;
+export const navClassName =
+  'flex min-h-10 items-center justify-center gap-2 rounded-md px-2.5 font-medium whitespace-nowrap text-muted hover:bg-tint hover:text-on-tint aria-[current=page]:bg-tint aria-[current=page]:text-fg aria-[current=page]:[&>svg]:text-accent max-nav:min-h-12 max-nav:flex-1 max-nav:flex-col max-nav:gap-0.5 max-nav:px-1 max-nav:text-xs max-nav:aria-[current=page]:bg-transparent';

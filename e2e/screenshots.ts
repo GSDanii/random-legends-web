@@ -45,7 +45,7 @@ test('captures the pages shown in the README', async ({ page, request }) => {
   );
   await heron.comment(post, 'Works even better with a jungler who follows.');
 
-  await capture(page, 'home', { path: '/', heading: /.+/, loaded: 'See the build' });
+  await capture(page, 'home', { path: '/', heading: /.+/, loaded: /comment/ });
   await capture(page, 'champion', { path: '/champions/Ahri', heading: 'Ahri', loaded: 'Lore' });
   await capture(page, 'random-build', {
     path: '/random-build',

@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import type { LeagueEntry } from '#/modules/player/domain/league';
 import { startSession } from '#/shared/infra/session/session-store';
-import { match, matchPage, riotAccount, tokens } from '#/test/fixtures';
+import { match, matchDetail, matchPage, participant, riotAccount, tokens } from '#/test/fixtures';
 import { problem } from '#/test/problem';
 import { renderApp } from '#/test/render-app';
 import { server } from '#/test/server';
@@ -28,6 +28,7 @@ function linked(pages = [[match('EUW1_1')]], entries: readonly LeagueEntry[] = [
   server.use(
     http.get(base, () => HttpResponse.json(riotAccount())),
     http.get(`${base}/league`, () => HttpResponse.json({ items: entries })),
+    http.get(`${base}/matches/:matchId`, () => problem(503, 'riot_unavailable')),
     http.get(`${base}/matches`, ({ request }) => {
       const page = Number(new URL(request.url).searchParams.get('page'));
       return HttpResponse.json(matchPage(pages[page - 1] ?? []));
@@ -100,6 +101,7 @@ describe('riot account', () => {
     server.use(
       http.get(base, () => HttpResponse.json(account)),
       http.get(`${base}/league`, () => HttpResponse.json({ items: [] })),
+      http.get(`${base}/matches/:matchId`, () => problem(503, 'riot_unavailable')),
       http.get(`${base}/matches`, () =>
         HttpResponse.json(
           matchPage([
@@ -209,6 +211,63 @@ describe('riot account', () => {
     const items = within(lists[2] ?? document.body);
     expect(items.getAllByRole('presentation')).toHaveLength(1);
     expect(screen.queryByRole('img', { name: 'Without picture' })).not.toBeInTheDocument();
+  });
+
+  it('shows who played a match and what stood out in it', async () => {
+    linked();
+    server.use(
+      http.get(`${base}/matches/:matchId`, () =>
+        HttpResponse.json(
+          matchDetail(
+            'EUW1_1',
+            [
+              participant(1, { isYou: true, kills: 6, assists: 2, damage: 30_000, gold: 9000 }),
+              participant(2, { kills: 2, assists: 6 }),
+              participant(3, { team: 200, win: false, riotId: null }),
+            ],
+            { durationSeconds: 1865 },
+          ),
+        ),
+      ),
+    );
+    await renderProfile();
+
+    const yours = within(await screen.findByRole('list', { name: 'Your team' }));
+    expect(yours.getAllByRole('listitem').map((row) => row.textContent)).toEqual([
+      'Player 1',
+      'Player 2',
+    ]);
+    expect(
+      within(screen.getByRole('list', { name: 'Enemy team' })).getByText('Hidden'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('965')).toBeInTheDocument();
+    expect(screen.getByText('290')).toBeInTheDocument();
+    expect(screen.getByText('100%', { selector: 'p > span' })).toBeInTheDocument();
+    expect(screen.getByText('Most damage')).toBeInTheDocument();
+    expect(screen.getByText('Most kills')).toBeInTheDocument();
+    // Shared with another player, so nobody had the most.
+    expect(screen.queryByText('Most gold')).not.toBeInTheDocument();
+    expect(screen.queryByText('Most assists')).not.toBeInTheDocument();
+  });
+
+  it('sums up the latest matches without remakes or Arena', async () => {
+    linked([
+      [
+        match('EUW1_1'),
+        match('EUW1_2', { win: false, kills: 1, deaths: 6, assists: 3 }),
+        match('EUW1_3', { remake: true }),
+        match('EUW1_4', { queueId: 1700 }),
+      ],
+    ]);
+    await renderProfile();
+
+    expect(await screen.findByText('Last 2 matches')).toBeInTheDocument();
+    expect(screen.getByText('1 lost')).toBeInTheDocument();
+    expect(screen.getByText('2.50')).toBeInTheDocument();
+    const champions = within(screen.getByRole('list', { name: 'Most played champions' }));
+    expect(champions.getAllByRole('listitem')).toHaveLength(1);
+    expect(champions.getByText('2 matches')).toBeInTheDocument();
+    expect(champions.getByText('1 won')).toBeInTheDocument();
   });
 
   it('groups the matches by month', async () => {

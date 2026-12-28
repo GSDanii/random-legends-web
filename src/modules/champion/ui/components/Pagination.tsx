@@ -8,7 +8,7 @@ interface PaginationProps {
 }
 
 const linkClassName =
-  'flex min-h-11 min-w-11 items-center justify-center border border-line px-3 text-sm font-semibold hover:border-fg aria-current:border-accent aria-current:bg-accent aria-current:text-on-accent';
+  'flex min-h-11 min-w-11 items-center justify-center rounded-md bg-tint px-3 text-sm font-semibold text-on-tint tabular-nums hover:bg-tint-hover aria-current:bg-vivid aria-current:text-on-vivid';
 
 export function Pagination({ page, pageCount, toFor }: PaginationProps) {
   const { t } = useTranslation('champion');

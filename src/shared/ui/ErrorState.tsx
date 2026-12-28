@@ -18,8 +18,8 @@ export function ErrorState({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col items-start gap-4 py-6">
-      <p role="alert" className="text-lg">
+    <div className="flex flex-col items-start gap-3 panel">
+      <p role="alert" className="text-base">
         {t(($) => $.errors[code])}
         {retryAfterSeconds !== null &&
           ` ${t(($) => $.common.retryAfter, { count: retryAfterSeconds })}`}

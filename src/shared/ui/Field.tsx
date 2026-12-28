@@ -29,7 +29,7 @@ export function Field({ label, hint, error, children }: FieldProps) {
         id,
         'aria-invalid': error !== undefined,
         'aria-describedby': describedBy || undefined,
-        className: 'w-full min-w-0 border border-line bg-panel px-3 aria-invalid:border-lose',
+        className: 'field-control w-full min-w-0 aria-invalid:border-lose',
       })}
       {hint && (
         <p id={hintId} className="text-sm text-muted">

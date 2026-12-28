@@ -2,7 +2,8 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Team } from '#/modules/player/domain/match-detail';
 import { ParticipantRow } from '#/modules/player/ui/components/ParticipantRow';
-import { TEXTS } from '#/modules/player/ui/components/result-styles';
+import { TONES } from '#/modules/player/ui/components/result-styles';
+import { Tag } from '#/shared/ui/Tag';
 
 interface TeamSectionProps {
   readonly matchId: string;
@@ -17,22 +18,19 @@ export function TeamSection({ matchId, team, title, highestDamage }: TeamSection
   const { result, kills, deaths, assists, participants } = team;
 
   return (
-    <section aria-labelledby={headingId} className="mt-8">
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-4">
-        <h2 id={headingId} className="text-4xl">
-          {title}
-        </h2>
-        <p className={`font-display text-2xl font-black ${TEXTS[result]}`}>
-          {t(($) => $.results[result])}
-        </p>
-        <p className="font-bold">{[kills, deaths, assists].join(' / ')}</p>
+    <section aria-labelledby={headingId} className="panel px-2 py-3.5 nav:px-3.5">
+      <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-2">
+        <h2 id={headingId}>{title}</h2>
+        <Tag tone={TONES[result]}>{t(($) => $.results[result])}</Tag>
+        <p className="ml-auto text-muted tabular-nums">{[kills, deaths, assists].join(' / ')}</p>
       </div>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-0.5 max-wide:gap-2">
         {participants.map((participant) => (
           <ParticipantRow
             key={participant.number}
             matchId={matchId}
             participant={participant}
+            result={result}
             teamKills={kills}
             highestDamage={highestDamage}
           />

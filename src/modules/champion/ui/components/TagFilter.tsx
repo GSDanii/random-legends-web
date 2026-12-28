@@ -12,13 +12,13 @@ export function TagFilter({ selected, toFor }: TagFilterProps) {
 
   return (
     <nav aria-label={t(($) => $.filter.label)}>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="segmented">
         {[null, ...CHAMPION_TAGS].map((tag) => (
           <li key={tag ?? 'all'}>
             <Link
               to={toFor(tag)}
               aria-current={tag === selected ? 'true' : undefined}
-              className="flex min-h-11 items-center border border-line px-4 text-sm font-semibold hover:border-fg aria-current:border-accent aria-current:bg-accent aria-current:text-on-accent"
+              className="segment"
             >
               {tag === null ? t(($) => $.filter.all) : t(($) => $.tags[tag])}
             </Link>

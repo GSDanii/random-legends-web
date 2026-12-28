@@ -7,7 +7,7 @@ export function Spinner() {
     <div role="status" className="flex justify-center py-12">
       <span
         aria-hidden="true"
-        className="size-10 animate-spin border-4 border-line border-t-accent"
+        className="size-9 animate-spin rounded-full border-4 border-line border-t-accent"
       />
       <span className="sr-only">{t(($) => $.common.loading)}</span>
     </div>

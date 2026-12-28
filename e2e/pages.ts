@@ -9,7 +9,7 @@ export interface PageCase {
 }
 
 export const PUBLIC_PAGES: readonly PageCase[] = [
-  { path: '/', heading: /.+/, loaded: 'See the build' },
+  { path: '/', heading: /.+/, loaded: /comments?$/ },
   { path: '/random-build', heading: /.+/, loaded: 'Total gold' },
   { path: '/champions', heading: 'Champions', loaded: 'Ahri' },
   { path: '/champions/Ahri?vs=Garen', heading: 'Ahri', loaded: 'Remove rival' },
