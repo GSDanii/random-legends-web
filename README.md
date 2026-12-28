@@ -1,0 +1,69 @@
+# Random Legends Web
+
+Web client for [Random Legends API](https://github.com/GSDanii/random-legends-api): random League of
+Legends builds.
+
+**Status: under construction.** The foundation is in place (layout, theme, Spanish and English,
+HTTP client and Docker). Champion, account and community pages are not built yet.
+
+## Getting started
+
+Requires Node 24.
+
+```bash
+npm ci
+npm run dev
+```
+
+The app runs on http://localhost:5173 and proxies `/api` to `http://localhost:3000`. Set
+`API_ORIGIN` to point it somewhere else.
+
+### Docker
+
+```bash
+docker compose up --build --wait
+```
+
+Serves the production build with Nginx on http://localhost:8080. `/api` is forwarded to
+`API_ORIGIN`, by default `http://host.docker.internal:3000`. Nginx resolves that name through DNS:
+on Linux, where Docker does not provide `host.docker.internal`, set `API_ORIGIN` to an address the
+container can resolve.
+
+## Architecture
+
+```text
+src/
+  app/              start-up, providers, routes, layout
+  modules/<module>/ domain, infra, hooks, ui and i18n of one feature
+  shared/           what more than one module needs
+```
+
+Dependencies go `ui -> hooks -> infra -> domain`. The UI never imports `infra`, `domain` imports no
+framework, and `shared` knows nothing about `modules` or `app`. ESLint enforces these rules for any
+module that is added.
+
+## Decisions
+
+- **No CORS.** Vite and Nginx forward `/api`, so the browser only sees one origin.
+- **Errors are translated by `code`.** The text the API sends in `detail` is never shown.
+- **Only reads are retried**, once, after a network error, a timeout or a 5xx.
+- **Translation keys are typed**, so a missing one fails the type check.
+- **Strict Content Security Policy** and self-hosted fonts.
+
+## Scripts
+
+| Script              | What it does                        |
+| ------------------- | ----------------------------------- |
+| `npm run dev`       | Development server                  |
+| `npm run build`     | Type check and production build     |
+| `npm run preview`   | Serves the production build         |
+| `npm run typecheck` | TypeScript                          |
+| `npm run lint`      | ESLint (`lint:fix` to fix)          |
+| `npm run format`    | Prettier (`format:check` to verify) |
+| `npm test`          | Vitest, Testing Library and MSW     |
+
+## Legal
+
+Random Legends is not endorsed by Riot Games and does not reflect the views or opinions of Riot
+Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and
+all associated properties are trademarks or registered trademarks of Riot Games, Inc.
