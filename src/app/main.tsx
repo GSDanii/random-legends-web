@@ -6,14 +6,14 @@ import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { AppProviders } from '#/app/AppProviders';
 import { createQueryClient } from '#/app/create-query-client';
+import { createAppI18n } from '#/app/i18n/create-app-i18n';
 import { routes } from '#/app/routes';
-import { createI18n } from '#/shared/i18n/create-i18n';
 import './styles.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
 
-const i18n = await createI18n();
+const i18n = await createAppI18n();
 
 createRoot(container).render(
   <StrictMode>
