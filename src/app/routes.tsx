@@ -22,6 +22,27 @@ export const routes: RouteObject[] = [
             },
           },
           {
+            path: 'random-build',
+            lazy: async () => {
+              const { RandomBuildView } = await import('#/modules/build/ui/views/RandomBuildView');
+              return { Component: RandomBuildView };
+            },
+          },
+          {
+            path: 'champions',
+            lazy: async () => {
+              const { ChampionsView } = await import('#/modules/champion/ui/views/ChampionsView');
+              return { Component: ChampionsView };
+            },
+          },
+          {
+            path: 'champions/:id',
+            lazy: async () => {
+              const { ChampionView } = await import('#/modules/champion/ui/views/ChampionView');
+              return { Component: ChampionView };
+            },
+          },
+          {
             path: '*',
             lazy: async () => {
               const { NotFoundView } = await import('#/app/views/NotFoundView');

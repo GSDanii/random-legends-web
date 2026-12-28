@@ -1,0 +1,67 @@
+import type { ChampionMessages } from './es';
+
+export const championEn: ChampionMessages = {
+  tags: {
+    Assassin: 'Assassin',
+    Fighter: 'Fighter',
+    Mage: 'Mage',
+    Marksman: 'Marksman',
+    Support: 'Support',
+    Tank: 'Tank',
+  },
+  stats: {
+    hp: 'Health',
+    armor: 'Armor',
+    spellblock: 'Magic resist',
+    attackdamage: 'Attack damage',
+    attackrange: 'Range',
+    movespeed: 'Movement',
+    attackspeed: 'Attack speed',
+    hpregen: 'Health regeneration',
+  },
+  filter: {
+    label: 'Filter by type',
+    all: 'All',
+  },
+  list: {
+    title: 'Champions',
+    search: 'Search by name',
+    results_one: '{{count}} champion',
+    results_other: '{{count}} champions',
+    empty: 'No champion matches the search.',
+    pageNotFound: 'That page does not exist.',
+    firstPage: 'Back to the first page',
+  },
+  pagination: {
+    label: 'Pagination',
+    previous: 'Previous',
+    next: 'Next',
+    page: 'Page {{page}}',
+  },
+  rotation: {
+    title: 'Free this week',
+    empty: 'There are no champions in the rotation.',
+  },
+  detail: {
+    lore: 'Lore',
+    resource: 'Resource',
+    noResource: 'None',
+    difficulty: 'Difficulty',
+    difficultyValue: '{{value}} out of 10',
+    allyTips: 'Tips for playing it',
+    enemyTips: 'Tips for playing against it',
+    skins: 'Skins',
+    notFound: 'Champion not found',
+    back: 'See all champions',
+  },
+  compare: {
+    title: 'Stats and comparison',
+    description: 'Stats at level 1. Search for a rival to compare them.',
+    search: 'Search for a rival',
+    noResults: 'No rival matches.',
+    self: 'A champion cannot be compared with itself.',
+    remove: 'Remove rival',
+    chart: 'Stats chart. The figures are in the table.',
+    stat: 'Stat',
+  },
+};

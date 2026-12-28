@@ -11,7 +11,7 @@ export function RouteErrorView() {
 
   return (
     <Container>
-      <div className="py-12">
+      <div className="pt-36 pb-12">
         <h1 className="text-5xl">{t(($) => $.routeError.title)}</h1>
         <ErrorState
           code={error instanceof ApiError ? error.code : 'unexpected'}

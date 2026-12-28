@@ -3,8 +3,15 @@
 Web client for [Random Legends API](https://github.com/GSDanii/random-legends-api): random League of
 Legends builds.
 
-**Status: under construction.** The foundation is in place (layout, theme, Spanish and English,
-HTTP client and Docker). Champion, account and community pages are not built yet.
+**Status: under construction.** Champions and builds work. Accounts, favourites and community pages are
+not built yet.
+
+| Page             | What it shows                                                           |
+| ---------------- | ----------------------------------------------------------------------- |
+| `/`              | A random champion and this week's free rotation                         |
+| `/random-build`  | A champion with boots and five items, optionally of one type            |
+| `/champions`     | Catalog with search by name, type filter and pages, all kept in the URL |
+| `/champions/:id` | Lore, tips, skins, level 1 stats and a comparison with another champion |
 
 ## Getting started
 
@@ -49,6 +56,8 @@ module that is added.
 - **Only reads are retried**, once, after a network error, a timeout or a 5xx.
 - **Translation keys are typed**, so a missing one fails the type check.
 - **Strict Content Security Policy** and self-hosted fonts.
+- **The random build lives in the query cache**, so it survives navigation and a reload draws another.
+- **The stats chart is plain SVG** next to a table with the figures; no chart library.
 
 ## Scripts
 
