@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, vi } from 'vitest';
+import { sessionStore } from '#/shared/infra/session/session-store';
 import { server } from './server';
 
 const unhandledRequests: string[] = [];
@@ -20,6 +21,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   server.resetHandlers();
+  sessionStore.setState({ session: null });
   window.localStorage.clear();
   // A request can fail quietly inside the app, so the test fails here.
   expect(unhandledRequests.splice(0)).toEqual([]);

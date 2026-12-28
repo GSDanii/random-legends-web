@@ -59,6 +59,12 @@ export const championEs = {
     notFound: 'Campeón no encontrado',
     back: 'Ver todos los campeones',
   },
+  favourite: {
+    label: 'Favorito',
+    signIn: 'Entra para marcar favoritos',
+    failed: 'No se ha podido guardar el favorito.',
+    empty: 'Todavía no tienes campeones favoritos.',
+  },
   compare: {
     title: 'Estadísticas y comparador',
     description: 'Estadísticas de nivel 1. Busca un rival para compararlas.',

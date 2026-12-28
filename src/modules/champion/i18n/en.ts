@@ -54,6 +54,12 @@ export const championEn: ChampionMessages = {
     notFound: 'Champion not found',
     back: 'See all champions',
   },
+  favourite: {
+    label: 'Favourite',
+    signIn: 'Sign in to add favourites',
+    failed: 'The favourite could not be saved.',
+    empty: 'You have no favourite champions yet.',
+  },
   compare: {
     title: 'Stats and comparison',
     description: 'Stats at level 1. Search for a rival to compare them.',
