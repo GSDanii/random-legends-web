@@ -1,3 +1,4 @@
+import type { UserDto } from '#/modules/auth/infra/auth.dto';
 import type { RandomBuildDto } from '#/modules/build/infra/build.dto';
 import type { ChampionDto, ChampionSummaryDto } from '#/modules/champion/infra/champion.dto';
 
@@ -45,4 +46,26 @@ export const randomBuild = (id: string): RandomBuildDto => ({
   champion: summary(id),
   boots: item(1, `${id} Boots`, 1100),
   items: [2, 3, 4, 5, 6].map((number) => item(number, `${id} Item ${String(number)}`, 3000)),
+});
+
+export const account = (username: string): UserDto => ({
+  id: `id-of-${username}`,
+  email: `${username}@example.test`,
+  username,
+  role: 'USER',
+  createdAt: '2026-03-05T12:00:00.000Z',
+});
+
+export const tokens = (name: string) => ({
+  accessToken: `access-${name}`,
+  refreshToken: `refresh-${name}`,
+  tokenType: 'Bearer',
+  expiresIn: 900,
+});
+
+export const favouritePage = (ids: readonly string[], total = ids.length) => ({
+  items: ids.map((id) => summary(id)),
+  page: 1,
+  pageSize: 100,
+  total,
 });

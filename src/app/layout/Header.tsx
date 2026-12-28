@@ -1,14 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router';
+import { AccountNav } from '#/modules/auth/ui/components/AccountNav';
 import { Container } from '#/shared/ui/Container';
 import { LanguageSelector } from '#/shared/ui/LanguageSelector';
+import { navClassName } from '#/shared/ui/nav-class-name';
 
 interface HeaderProps {
   readonly overlay: boolean;
 }
-
-const navClassName = ({ isActive }: { readonly isActive: boolean }): string =>
-  `flex min-h-11 items-center text-sm font-semibold hover:text-accent ${isActive ? 'underline decoration-accent decoration-2 underline-offset-8' : ''}`;
 
 export function Header({ overlay }: HeaderProps) {
   const { t } = useTranslation();
@@ -21,20 +20,20 @@ export function Header({ overlay }: HeaderProps) {
     >
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-x-6 py-4">
-          <Link to="/" className="font-display text-2xl font-black text-accent sm:mr-auto">
+          <Link to="/" className="font-display text-2xl font-black text-accent md:mr-auto">
             {t(($) => $.app.name)}
           </Link>
-          <nav
-            aria-label={t(($) => $.nav.label)}
-            className="order-last flex w-full gap-6 sm:order-0 sm:w-auto"
-          >
-            <NavLink to="/random-build" className={navClassName}>
-              {t(($) => $.nav.randomBuild)}
-            </NavLink>
-            <NavLink to="/champions" className={navClassName}>
-              {t(($) => $.nav.champions)}
-            </NavLink>
-          </nav>
+          <div className="order-last flex w-full min-w-0 items-center gap-4 md:order-0 md:w-auto md:gap-6">
+            <nav aria-label={t(($) => $.nav.label)} className="flex shrink-0 gap-4 md:gap-6">
+              <NavLink to="/random-build" className={navClassName}>
+                {t(($) => $.nav.randomBuild)}
+              </NavLink>
+              <NavLink to="/champions" className={navClassName}>
+                {t(($) => $.nav.champions)}
+              </NavLink>
+            </nav>
+            <AccountNav />
+          </div>
           <LanguageSelector />
         </div>
       </Container>

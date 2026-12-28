@@ -3,7 +3,7 @@
 Web client for [Random Legends API](https://github.com/GSDanii/random-legends-api): random League of
 Legends builds.
 
-**Status: under construction.** Champions and builds work. Accounts, favourites and community pages are
+**Status: under construction.** Champions, builds, accounts and favourites work. Community pages are
 not built yet.
 
 | Page             | What it shows                                                           |
@@ -11,7 +11,10 @@ not built yet.
 | `/`              | A random champion and this week's free rotation                         |
 | `/random-build`  | A champion with boots and five items, optionally of one type            |
 | `/champions`     | Catalog with search by name, type filter and pages, all kept in the URL |
-| `/champions/:id` | Lore, tips, skins, level 1 stats and a comparison with another champion |
+| `/champions/:id` | Lore, tips, skins, level 1 stats, a comparison and the favourite button |
+| `/register`      | New account, signed in right away                                       |
+| `/login`         | Sign in, then back to the page in `?next=` (only pages of this site)    |
+| `/profile`       | Account data and favourite champions; asks to sign in first             |
 
 ## Getting started
 
@@ -58,6 +61,17 @@ module that is added.
 - **Strict Content Security Policy** and self-hosted fonts.
 - **The random build lives in the query cache**, so it survives navigation and a reload draws another.
 - **The stats chart is plain SVG** next to a table with the figures; no chart library.
+
+## Session
+
+The access and refresh tokens are kept in `localStorage`, so a session survives a reload and is shared
+between tabs; if the browser blocks it, the session lives in memory. Any script running on the page
+could read them: that XSS risk is accepted and mitigated with the strict Content Security Policy.
+
+Tokens are renewed when the API rejects one, not by the clock. The API revokes the whole session if a
+refresh token is used twice, so only one renewal runs at a time, within a tab and among tabs (with
+`navigator.locks`). The rejected request is then repeated once. Signing out, in any tab, also drops the
+cached data of the user.
 
 ## Scripts
 

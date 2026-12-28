@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { Layout } from '#/app/layout/Layout';
 import { RouteErrorView } from '#/app/views/RouteErrorView';
+import { RequireSession } from '#/modules/auth/ui/components/RequireSession';
 import { Spinner } from '#/shared/ui/Spinner';
 
 export const routes: RouteObject[] = [
@@ -41,6 +42,32 @@ export const routes: RouteObject[] = [
               const { ChampionView } = await import('#/modules/champion/ui/views/ChampionView');
               return { Component: ChampionView };
             },
+          },
+          {
+            path: 'login',
+            lazy: async () => {
+              const { LoginView } = await import('#/modules/auth/ui/views/LoginView');
+              return { Component: LoginView };
+            },
+          },
+          {
+            path: 'register',
+            lazy: async () => {
+              const { RegisterView } = await import('#/modules/auth/ui/views/RegisterView');
+              return { Component: RegisterView };
+            },
+          },
+          {
+            Component: RequireSession,
+            children: [
+              {
+                path: 'profile',
+                lazy: async () => {
+                  const { ProfileView } = await import('#/modules/auth/ui/views/ProfileView');
+                  return { Component: ProfileView };
+                },
+              },
+            ],
           },
           {
             path: '*',

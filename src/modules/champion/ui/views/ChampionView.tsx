@@ -5,6 +5,7 @@ import { useChampion } from '#/modules/champion/hooks/use-champion';
 import { ChampionComparison } from '#/modules/champion/ui/components/ChampionComparison';
 import { ChampionName } from '#/modules/champion/ui/components/ChampionName';
 import { ChampionNotFound } from '#/modules/champion/ui/components/ChampionNotFound';
+import { FavouriteButton } from '#/modules/champion/ui/components/FavouriteButton';
 import { SkinGallery } from '#/modules/champion/ui/components/SkinGallery';
 import { Tips } from '#/modules/champion/ui/components/Tips';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
@@ -44,6 +45,10 @@ export function ChampionView() {
             {'. '}
             {champion.tags.map((tag) => t(($) => $.tags[tag])).join(', ')}
           </p>
+          {/* The key forgets the error of another champion. */}
+          <div className="mt-4">
+            <FavouriteButton key={champion.id} champion={champion} />
+          </div>
           <dl className="mt-4 flex gap-8">
             <div>
               <dt className="text-sm text-muted">{t(($) => $.detail.resource)}</dt>

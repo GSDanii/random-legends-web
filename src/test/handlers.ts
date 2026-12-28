@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import { champion, randomBuild, summary } from './fixtures';
+import { account, champion, favouritePage, randomBuild, summary, tokens } from './fixtures';
 
 // What the API answers unless a test says otherwise.
 export const handlers = [
@@ -12,5 +12,18 @@ export const handlers = [
   ),
   http.get<{ id: string }>('/api/v1/champions/:id', ({ params }) =>
     HttpResponse.json(champion(params.id)),
+  ),
+  http.post('/api/v1/auth/register', () => HttpResponse.json(account('Faker'), { status: 201 })),
+  http.post('/api/v1/auth/login', () => HttpResponse.json(tokens('Faker'))),
+  http.post('/api/v1/auth/logout', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/v1/users/me', () => HttpResponse.json(account('Faker'))),
+  http.get('/api/v1/users/me/favourite-champions', () => HttpResponse.json(favouritePage([]))),
+  http.put(
+    '/api/v1/users/me/favourite-champions/:id',
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.delete(
+    '/api/v1/users/me/favourite-champions/:id',
+    () => new HttpResponse(null, { status: 204 }),
   ),
 ];
