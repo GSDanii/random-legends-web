@@ -7,6 +7,7 @@ export const summary = (id: string, name: string = id): ChampionSummaryDto => ({
   title: `the ${name}`,
   tags: ['Mage'],
   imageUrl: `https://images.test/${id}.png`,
+  portraitUrl: `https://images.test/${id}-portrait.jpg`,
 });
 
 export const champion = (id: string, changes: Partial<ChampionDto> = {}): ChampionDto => ({

@@ -17,6 +17,7 @@ export interface ChampionSummary {
   readonly title: string;
   readonly tags: readonly ChampionTag[];
   readonly imageUrl: string;
+  readonly portraitUrl: string;
 }
 
 export interface ChampionSkin {
