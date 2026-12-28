@@ -7,4 +7,5 @@ export const buildEn: BuildMessages = {
   total: 'Total gold',
   another: 'Another build',
   champion: 'See the champion page',
+  publish: 'Publish this build',
 };

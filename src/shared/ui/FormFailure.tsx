@@ -7,17 +7,16 @@ interface FormFailureProps {
 }
 
 export function FormFailure({ error }: FormFailureProps) {
-  const { t } = useTranslation('auth');
-  const { t: tShared } = useTranslation();
+  const { t } = useTranslation();
   const code = errorCodeOf(error);
   const wait = error instanceof ApiError ? error.retryAfterSeconds : null;
 
   return (
     <p role="alert" className="font-semibold text-lose">
-      {tShared(($) => $.errors[code])}
+      {t(($) => $.errors[code])}
       {code === 'too_many_requests' &&
         wait !== null &&
-        ` ${t(($) => $.retryAfter, { count: wait })}`}
+        ` ${t(($) => $.common.retryAfter, { count: wait })}`}
     </p>
   );
 }

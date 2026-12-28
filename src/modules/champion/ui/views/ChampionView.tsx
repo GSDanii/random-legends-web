@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { isChampionId } from '#/modules/champion/domain/champion';
 import { useChampion } from '#/modules/champion/hooks/use-champion';
 import { ChampionComparison } from '#/modules/champion/ui/components/ChampionComparison';
@@ -49,6 +49,12 @@ export function ChampionView() {
           <div className="mt-4">
             <FavouriteButton key={champion.id} champion={champion} />
           </div>
+          <Link
+            to={`/community?champion=${champion.id}`}
+            className="mt-2 inline-flex min-h-11 items-center font-semibold underline hover:text-accent"
+          >
+            {t(($) => $.detail.posts, { name: champion.name })}
+          </Link>
           <dl className="mt-4 flex gap-8">
             <div>
               <dt className="text-sm text-muted">{t(($) => $.detail.resource)}</dt>

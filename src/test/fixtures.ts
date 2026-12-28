@@ -1,5 +1,6 @@
 import type { UserDto } from '#/modules/auth/infra/auth.dto';
 import type { RandomBuildDto } from '#/modules/build/infra/build.dto';
+import type { CommentDto, PostDto } from '#/modules/community/infra/community.dto';
 import type { ChampionDto, ChampionSummaryDto } from '#/modules/champion/infra/champion.dto';
 
 export const summary = (id: string, name: string = id): ChampionSummaryDto => ({
@@ -68,4 +69,38 @@ export const favouritePage = (ids: readonly string[], total = ids.length) => ({
   page: 1,
   pageSize: 100,
   total,
+});
+
+export const uuid = (number: number): string =>
+  `00000000-0000-4000-8000-${String(number).padStart(12, '0')}`;
+
+const author = (username: string) => ({ id: `id-of-${username}`, username });
+
+export const post = (number: number, changes: Partial<PostDto> = {}): PostDto => ({
+  id: uuid(number),
+  author: author('Faker'),
+  title: `Post ${String(number)}`,
+  body: `The text of post ${String(number)}.`,
+  build: null,
+  commentCount: 0,
+  createdAt: '2026-03-05T12:00:00.000Z',
+  updatedAt: '2026-03-05T12:00:00.000Z',
+  ...changes,
+});
+
+export const postBuild = (id: string): NonNullable<PostDto['build']> => {
+  const { champion: picked, boots, items } = randomBuild(id);
+  return { champion: picked, items: [boots, ...items] };
+};
+
+export const comment = (number: number, username = 'Faker'): CommentDto => ({
+  id: uuid(1000 + number),
+  author: author(username),
+  body: `Comment ${String(number)}`,
+  createdAt: '2026-03-06T12:00:00.000Z',
+});
+
+export const cursorPage = <Item>(items: readonly Item[], nextCursor: string | null = null) => ({
+  items,
+  nextCursor,
 });

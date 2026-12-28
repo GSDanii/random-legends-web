@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
-import { totalGold } from '#/modules/build/domain/build';
+import { useNavigate, useSearchParams } from 'react-router';
+import { totalGold, type Build } from '#/modules/build/domain/build';
 import { useRandomBuild } from '#/modules/build/hooks/use-random-build';
 import { ItemRow } from '#/modules/build/ui/components/ItemRow';
 import { isChampionTag } from '#/modules/champion/domain/champion';
 import { useChampion } from '#/modules/champion/hooks/use-champion';
 import { ChampionName } from '#/modules/champion/ui/components/ChampionName';
 import { TagFilter } from '#/modules/champion/ui/components/TagFilter';
+import { toPostBuild } from '#/modules/community/domain/post';
+import { useBuildDraft } from '#/modules/community/hooks/use-build-draft';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { Button } from '#/shared/ui/Button';
 import { ButtonLink } from '#/shared/ui/ButtonLink';
@@ -22,6 +24,13 @@ export function RandomBuildView() {
   const { build, error, isDrawing, draw } = useRandomBuild(tag);
   const champion = useChampion(build?.champion.id ?? null);
   const splash = champion.data?.skins[0]?.splashUrl;
+  const { attach } = useBuildDraft();
+  const navigate = useNavigate();
+
+  const publish = ({ champion: picked, boots, items }: Build): void => {
+    attach(toPostBuild(picked, [boots, ...items]));
+    void navigate('/community/new');
+  };
 
   return (
     <Container>
@@ -71,7 +80,14 @@ export function RandomBuildView() {
                 {t(($) => $.gold, { gold: totalGold(build).toLocaleString(i18n.language) })}
               </span>
             </p>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap gap-3">
+              <Button
+                onClick={() => {
+                  publish(build);
+                }}
+              >
+                {t(($) => $.publish)}
+              </Button>
               <ButtonLink to={`/champions/${build.champion.id}`} variant="outline">
                 {t(($) => $.champion)}
               </ButtonLink>

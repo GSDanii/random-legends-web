@@ -1,7 +1,5 @@
-import { z } from 'zod';
-
-// Zod would otherwise probe `new Function`, which the Content Security Policy reports.
-z.config({ jitless: true });
+import { countCharacters } from '#/shared/domain/count-characters';
+import { z } from '#/shared/domain/zod';
 
 // The same limits as the API. If they ever differ, the API wins and its code is shown.
 const MAX_EMAIL_LENGTH = 254;
@@ -10,9 +8,8 @@ const USERNAME = /^[A-Za-z0-9_]{3,20}$/;
 const MIN_PASSWORD_LENGTH = 12;
 const MAX_PASSWORD_LENGTH = 128;
 
-// The API counts characters, not UTF-16 units.
 const hasPasswordLength = (password: string): boolean => {
-  const { length } = Array.from(password);
+  const length = countCharacters(password);
   return length >= MIN_PASSWORD_LENGTH && length <= MAX_PASSWORD_LENGTH;
 };
 

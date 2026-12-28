@@ -58,6 +58,7 @@ export const championEs = {
     skins: 'Aspectos',
     notFound: 'Campeón no encontrado',
     back: 'Ver todos los campeones',
+    posts: 'Publicaciones con {{name}}',
   },
   favourite: {
     label: 'Favorito',

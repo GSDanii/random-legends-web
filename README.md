@@ -1,20 +1,25 @@
 # Random Legends Web
 
 Web client for [Random Legends API](https://github.com/GSDanii/random-legends-api): random League of
-Legends builds.
+Legends builds, and a community that shares them.
 
-**Status: under construction.** Champions, builds, accounts and favourites work. Community pages are
-not built yet.
+**Status: under construction.** Champions, builds, accounts, favourites, posts and comments work. The
+link to a Riot account and its matches is not built yet.
 
 | Page             | What it shows                                                           |
 | ---------------- | ----------------------------------------------------------------------- |
 | `/`              | A random champion and this week's free rotation                         |
-| `/random-build`  | A champion with boots and five items, optionally of one type            |
+| `/random-build`  | A champion with boots and five items, optionally of one type, to share  |
 | `/champions`     | Catalog with search by name, type filter and pages, all kept in the URL |
-| `/champions/:id` | Lore, tips, skins, level 1 stats, a comparison and the favourite button |
+| `/champions/:id` | Lore, tips, skins, level 1 stats, a comparison, favourite and its posts |
 | `/register`      | New account, signed in right away                                       |
 | `/login`         | Sign in, then back to the page in `?next=` (only pages of this site)    |
 | `/profile`       | Account data and favourite champions; asks to sign in first             |
+| `/community`     | Latest posts, loaded on demand, optionally of one champion              |
+| `/community/:id` | A post with its build and comments; delete for author or administrator  |
+
+Writing (`/community/new`) asks to sign in first, and editing (`/community/:id/edit`) is only for the
+author of the post.
 
 ## Getting started
 
@@ -61,6 +66,10 @@ module that is added.
 - **Strict Content Security Policy** and self-hosted fonts.
 - **The random build lives in the query cache**, so it survives navigation and a reload draws another.
 - **The stats chart is plain SVG** next to a table with the figures; no chart library.
+- **Posts and comments are shown as text**, never as HTML, and links in them are not turned into links.
+- **The build to publish is kept in memory**, so it survives signing in but not a reload, and it is
+  dropped when the session closes or changes.
+- **A new comment is shown right away**, even if older ones are still to be loaded.
 
 ## Session
 
