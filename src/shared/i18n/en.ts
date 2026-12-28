@@ -20,8 +20,15 @@ export const en: Messages = {
     retry: 'Try again',
     reload: 'Reload page',
   },
+  nav: {
+    label: 'Main',
+    randomBuild: 'Random build',
+    champions: 'Champions',
+  },
   home: {
     pitch: 'We give you a champion, a pair of boots and five items. You bring the game.',
+    viewBuild: 'See the build',
+    anotherChampion: 'Another champion',
   },
   notFound: {
     title: 'Page not found',

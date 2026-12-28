@@ -57,8 +57,15 @@ export const es = {
     retry: 'Reintentar',
     reload: 'Recargar la página',
   },
+  nav: {
+    label: 'Principal',
+    randomBuild: 'Build al azar',
+    champions: 'Campeones',
+  },
   home: {
     pitch: 'Te damos un campeón, unas botas y cinco objetos. Tú pones la partida.',
+    viewBuild: 'Ver la build',
+    anotherChampion: 'Otro campeón',
   },
   notFound: {
     title: 'Página no encontrada',
