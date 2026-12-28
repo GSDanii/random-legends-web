@@ -1,0 +1,70 @@
+import type { Messages } from './es';
+
+export const en: Messages = {
+  app: {
+    name: 'Random Legends',
+    title: 'Random Legends: random builds for League of Legends',
+  },
+  layout: {
+    skipToContent: 'Skip to content',
+    riotNotice:
+      'Random Legends is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',
+  },
+  language: {
+    label: 'Language',
+    es: 'Español',
+    en: 'English',
+  },
+  common: {
+    loading: 'Loading',
+    retry: 'Try again',
+    reload: 'Reload page',
+  },
+  home: {
+    pitch: 'We give you a champion, a pair of boots and five items. You bring the game.',
+  },
+  notFound: {
+    title: 'Page not found',
+    description: 'There is nothing here. The link may be mistyped.',
+    backHome: 'Back to home',
+  },
+  routeError: {
+    title: 'This page could not be shown',
+  },
+  errors: {
+    catalog_incomplete: 'The game catalog is incomplete. Try again later.',
+    catalog_not_ready: 'The game catalog is not ready yet. Try again in a few minutes.',
+    catalog_source_unavailable: 'We cannot get the game data right now.',
+    champion_not_found: 'We could not find that champion.',
+    comment_not_found: 'That comment no longer exists.',
+    conflict: 'Something changed in the meantime. Try again.',
+    email_taken: 'There is already an account with that email.',
+    invalid_build: 'The build is not valid.',
+    invalid_comment_body: 'The comment is not valid.',
+    invalid_credentials: 'The email or password is not correct.',
+    invalid_cursor: 'The list cannot be loaded any further. Reload the page.',
+    invalid_email: 'The email is not valid.',
+    invalid_password: 'The password is not valid.',
+    invalid_post_body: 'The text of the post is not valid.',
+    invalid_post_title: 'The title of the post is not valid.',
+    invalid_refresh_token: 'Your session has expired. Sign in again.',
+    invalid_riot_id: 'The Riot ID is not valid.',
+    invalid_username: 'The username is not valid.',
+    not_comment_author: 'Only the author of the comment can do this.',
+    not_post_author: 'Only the author of the post can do this.',
+    player_not_found: 'We could not find that player.',
+    post_not_found: 'That post no longer exists.',
+    riot_account_not_linked: 'You have not linked your Riot account yet.',
+    riot_unavailable: 'Riot services are not available right now.',
+    unauthenticated: 'You need to sign in to do this.',
+    unknown_champion: 'That champion is not in the catalog.',
+    unknown_item: 'One of the items is not in the catalog.',
+    user_not_found: 'We could not find that user.',
+    username_taken: 'That username is already taken.',
+    validation_failed: 'Check the data you sent.',
+    too_many_requests: 'Too many requests. Wait a moment.',
+    network_error: 'Cannot reach the server. Check your connection.',
+    timeout: 'The server is taking too long.',
+    unexpected: 'Something went wrong. Try again.',
+  },
+};
