@@ -7,6 +7,7 @@ export interface ChampionSummaryDto {
   readonly title: string;
   readonly tags: readonly ChampionTag[];
   readonly imageUrl: string;
+  readonly portraitUrl: string;
 }
 
 export interface ChampionDto extends ChampionSummaryDto {

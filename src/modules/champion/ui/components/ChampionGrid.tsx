@@ -15,12 +15,12 @@ export function ChampionGrid({ champions }: ChampionGridProps) {
         <li key={champion.id}>
           <Link to={`/champions/${champion.id}`} className="group block bg-panel">
             <img
-              src={champion.imageUrl}
+              src={champion.portraitUrl}
               alt=""
-              width={120}
-              height={120}
+              width={308}
+              height={560}
               loading="lazy"
-              className="aspect-square h-auto w-full object-cover group-hover:brightness-125"
+              className="aspect-3/4 h-auto w-full object-cover object-top group-hover:brightness-125"
             />
             <span lang="en" className="block px-3 pt-2 font-display text-xl font-black">
               {champion.name}
