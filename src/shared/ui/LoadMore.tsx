@@ -24,9 +24,9 @@ export function LoadMore({ error, isLoading, onLoadMore }: LoadMoreProps) {
   }
 
   return (
-    <div className="py-4">
+    <div className="py-2">
       <Button
-        variant="outline"
+        variant="secondary"
         aria-disabled={isLoading}
         onClick={() => {
           if (!isLoading) onLoadMore();

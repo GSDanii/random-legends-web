@@ -76,7 +76,7 @@ export function RiotAccountForm({ account, onLinked, onCancel }: RiotAccountForm
       />
       <Field label={t(($) => $.account.region)}>
         {({ className, ...control }) => (
-          <select {...control} className={`min-h-11 ${className}`} {...register('platform')}>
+          <select {...control} className={className} {...register('platform')}>
             {PLATFORMS.map((platform) => (
               <option key={platform} value={platform}>
                 {t(($) => $.platforms[platform])}
@@ -91,7 +91,7 @@ export function RiotAccountForm({ account, onLinked, onCancel }: RiotAccountForm
           {isChange ? t(($) => $.account.save) : t(($) => $.account.link)}
         </Button>
         {onCancel && (
-          <Button variant="outline" onClick={onCancel}>
+          <Button variant="secondary" onClick={onCancel}>
             {tShared(($) => $.common.cancel)}
           </Button>
         )}

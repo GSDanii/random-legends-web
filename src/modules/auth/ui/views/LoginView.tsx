@@ -20,17 +20,20 @@ export function LoginView() {
 
   return (
     <Container>
-      <div className="mx-auto max-w-md">
-        <h1 className="mt-4 mb-6 text-6xl">{t(($) => $.login.title)}</h1>
+      <div className="mx-auto w-full max-w-md panel p-6 nav:mt-6 nav:p-8">
+        <h1 className="mb-6">{t(($) => $.login.title)}</h1>
         {accountCreated && (
-          <p role="status" className="mb-6 border-l-4 border-accent bg-panel p-4">
+          <p role="status" className="mb-6 rounded-md bg-accent/12 p-4">
             {t(($) => $.login.accountCreated)}
           </p>
         )}
         <LoginForm />
-        <p className="mt-6">
+        <p className="mt-6 text-muted">
           {t(($) => $.login.noAccount)}{' '}
-          <Link to={withNext('/register', next)} className="font-semibold underline">
+          <Link
+            to={withNext('/register', next)}
+            className="font-semibold text-fg underline underline-offset-3 hover:text-accent"
+          >
             {t(($) => $.login.register)}
           </Link>
         </p>

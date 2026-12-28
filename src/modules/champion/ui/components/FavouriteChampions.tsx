@@ -19,13 +19,13 @@ export function FavouriteChampions() {
   }
   if (data.length === 0) {
     return (
-      <p>
+      <p className="panel">
         {t(($) => $.favourite.empty)}{' '}
-        <Link to="/champions" className="font-semibold underline">
+        <Link to="/champions" className="font-semibold underline underline-offset-3">
           {t(($) => $.detail.back)}
         </Link>
       </p>
     );
   }
-  return <ChampionGrid champions={data} />;
+  return <ChampionGrid champions={data} isCompact />;
 }

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { RiotAccount } from '#/modules/player/domain/riot-account';
 import { useMatch } from '#/modules/player/hooks/use-match';
 import { BackLink } from '#/modules/player/ui/components/BackLink';
-import { DeadEnd } from '#/modules/player/ui/components/DeadEnd';
+import { DeadEnd } from '#/shared/ui/DeadEnd';
 import { NoRiotAccount } from '#/modules/player/ui/components/NoRiotAccount';
 import { Scoreboard } from '#/modules/player/ui/components/Scoreboard';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
@@ -48,9 +48,7 @@ export function MatchPage({ account, matchId }: MatchPageProps) {
 
   return (
     <Container>
-      <div className="mb-4">
-        <BackLink to="/profile">{t(($) => $.match.back)}</BackLink>
-      </div>
+      <BackLink to="/profile">{t(($) => $.match.back)}</BackLink>
       {content()}
     </Container>
   );

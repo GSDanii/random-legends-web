@@ -18,9 +18,9 @@ export function CommentItem({ postId, comment, onDeleted }: CommentItemProps) {
   const { remove, isPending, error } = useDeleteComment(postId, onDeleted);
 
   return (
-    <li className="flex flex-col gap-2 border-t border-line py-4">
+    <li className="flex flex-col gap-2 border-t border-line py-3.5">
       <p className="flex flex-wrap gap-x-3 text-sm wrap-anywhere text-muted">
-        <span className="font-bold text-fg">{comment.author.username}</span>
+        <span className="font-semibold text-fg">{comment.author.username}</span>
         <PostDate date={comment.createdAt} />
       </p>
       <p className="wrap-anywhere whitespace-pre-wrap">{comment.body}</p>

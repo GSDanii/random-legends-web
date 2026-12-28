@@ -33,7 +33,7 @@ export function SearchField({ label, value, maxLength, onSearch }: SearchFieldPr
         onChange={({ target }) => {
           schedule(target.value);
         }}
-        className="min-h-11 w-full max-w-sm border border-line bg-panel px-3"
+        className="field-control w-full max-w-sm"
       />
     </div>
   );

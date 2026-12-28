@@ -47,9 +47,7 @@ export function EditPostView() {
     if (!canEdit(user.data, editing.author)) {
       return (
         <div className="flex flex-col items-start gap-6">
-          <p role="alert" className="text-lg">
-            {t(($) => $.form.notAuthor)}
-          </p>
+          <p role="alert">{t(($) => $.form.notAuthor)}</p>
           <ButtonLink to={`/community/${id}`}>{t(($) => $.form.viewPost)}</ButtonLink>
         </div>
       );
@@ -59,9 +57,9 @@ export function EditPostView() {
 
   return (
     <Container>
-      <div className="mx-auto max-w-2xl">
-        <h1 className="mt-4 mb-6 text-6xl">{t(($) => $.form.editTitle)}</h1>
-        {content()}
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+        <h1>{t(($) => $.form.editTitle)}</h1>
+        <div className="panel nav:p-6">{content()}</div>
       </div>
     </Container>
   );

@@ -38,9 +38,9 @@ export function ChampionComparison({ champion }: ChampionComparisonProps) {
   };
 
   return (
-    <section className="pt-14">
-      <h2 className="text-4xl">{t(($) => $.compare.title)}</h2>
-      <p className="mt-3 mb-4 text-muted">{t(($) => $.compare.description)}</p>
+    <section className="panel">
+      <h2>{t(($) => $.compare.title)}</h2>
+      <p className="mt-1 mb-4 text-muted">{t(($) => $.compare.description)}</p>
       <SearchField
         label={t(($) => $.compare.search)}
         value=""
@@ -48,15 +48,15 @@ export function ChampionComparison({ champion }: ChampionComparisonProps) {
         onSearch={setSearch}
       />
       <RivalResults search={search} championId={champion.id} />
-      <div className="mt-4 flex flex-col items-start gap-3">
+      <div className="mt-3 flex flex-col items-start gap-2 empty:mt-0">
         {notice()}
         {versus !== null && (
-          <Link to="." replace className="font-semibold underline">
+          <Link to="." replace className="text-link">
             {t(($) => $.compare.remove)}
           </Link>
         )}
       </div>
-      <div className="mt-6 grid items-start gap-10 md:grid-cols-2">
+      <div className="mt-4 grid items-start gap-8 md:grid-cols-2">
         <StatsRadar champion={champion} rival={rival.data ?? null} />
         <StatsTable champion={champion} rival={rival.data ?? null} />
       </div>

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { MatchType } from '#/modules/player/domain/match';
 import type { RiotAccount } from '#/modules/player/domain/riot-account';
 import { useRiotMatches } from '#/modules/player/hooks/use-riot-matches';
+import { AccountMatchCard } from '#/modules/player/ui/components/AccountMatchCard';
 import { MatchList } from '#/modules/player/ui/components/MatchList';
-import { matchPath } from '#/modules/player/ui/paths';
 
 interface AccountMatchesProps {
   readonly account: RiotAccount;
@@ -18,7 +18,7 @@ export function AccountMatches({ account }: AccountMatchesProps) {
       feed={feed}
       type={type}
       onTypeChange={setType}
-      linkTo={(match) => matchPath(match.id)}
+      renderMatch={(match) => <AccountMatchCard key={match.id} account={account} match={match} />}
     />
   );
 }

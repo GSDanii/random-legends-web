@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { DeadEnd } from '#/modules/player/ui/components/DeadEnd';
+import { DeadEnd } from '#/shared/ui/DeadEnd';
 
 export function NoRiotAccount() {
   const { t } = useTranslation('player');

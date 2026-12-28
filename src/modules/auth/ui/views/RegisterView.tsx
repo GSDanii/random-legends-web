@@ -20,16 +20,19 @@ export function RegisterView() {
 
   return (
     <Container>
-      <div className="mx-auto max-w-md">
-        <h1 className="mt-4 mb-6 text-6xl">{t(($) => $.register.title)}</h1>
+      <div className="mx-auto w-full max-w-md panel p-6 nav:mt-6 nav:p-8">
+        <h1 className="mb-6">{t(($) => $.register.title)}</h1>
         <RegisterForm
           onSignInFailed={() =>
             void navigate(withNext('/login', next), { state: 'account-created' })
           }
         />
-        <p className="mt-6">
+        <p className="mt-6 text-muted">
           {t(($) => $.register.haveAccount)}{' '}
-          <Link to={withNext('/login', next)} className="font-semibold underline">
+          <Link
+            to={withNext('/login', next)}
+            className="font-semibold text-fg underline underline-offset-3 hover:text-accent"
+          >
             {t(($) => $.register.signIn)}
           </Link>
         </p>

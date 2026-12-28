@@ -26,7 +26,7 @@ export function PasswordField(props: PasswordFieldProps) {
             setVisible(!isVisible);
           }}
           aria-label={t(($) => (isVisible ? $.fields.hidePassword : $.fields.showPassword))}
-          className="min-h-11 shrink-0 cursor-pointer border border-line px-3 text-sm font-semibold hover:border-fg"
+          className="min-h-11 shrink-0 cursor-pointer rounded-md bg-tint px-3.5 text-sm font-semibold text-on-tint hover:bg-tint-hover"
         >
           {t(($) => (isVisible ? $.fields.hide : $.fields.show))}
         </button>

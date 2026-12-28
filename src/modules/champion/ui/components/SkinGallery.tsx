@@ -21,7 +21,8 @@ export function SkinGallery({ skins }: SkinGalleryProps) {
   if (!selected) return null;
 
   return (
-    <div>
+    <div className="min-w-0 panel">
+      <h2 className="mb-3">{t(($) => $.detail.skins)}</h2>
       <img
         key={selected.num}
         src={selected.splashUrl}
@@ -32,19 +33,18 @@ export function SkinGallery({ skins }: SkinGalleryProps) {
         onError={() => {
           discard(selected.num);
         }}
-        className="aspect-[1215/717] h-auto w-full bg-panel object-cover"
+        className="aspect-[1215/717] h-auto w-full rounded-lg bg-raised object-cover"
       />
-      <h2 className="mt-6 mb-3 text-3xl">{t(($) => $.detail.skins)}</h2>
-      <ul className="flex gap-1 overflow-x-auto p-1 sm:grid sm:grid-cols-4">
+      <ul className="mt-3 flex gap-2 overflow-x-auto p-1">
         {available.map((skin) => (
-          <li key={skin.num} className="w-36 shrink-0 sm:w-auto">
+          <li key={skin.num} className="w-32 shrink-0">
             <button
               type="button"
               aria-pressed={skin.num === selected.num}
               onClick={() => {
                 setSelectedNum(skin.num);
               }}
-              className="w-full cursor-pointer text-left text-sm font-semibold aria-pressed:text-accent"
+              className="w-full cursor-pointer rounded-md text-left text-sm font-medium text-muted hover:text-fg aria-pressed:text-accent"
             >
               <img
                 src={skin.splashUrl}
@@ -55,7 +55,7 @@ export function SkinGallery({ skins }: SkinGalleryProps) {
                 onError={() => {
                   discard(skin.num);
                 }}
-                className="aspect-16/10 h-auto w-full bg-panel object-cover"
+                className="aspect-16/10 h-auto w-full rounded-md bg-raised object-cover"
               />
               <span lang="en" className="block py-1">
                 {skin.name}

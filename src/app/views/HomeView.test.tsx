@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { randomBuild } from '#/test/fixtures';
@@ -7,6 +7,7 @@ import { renderApp } from '#/test/render-app';
 import { server } from '#/test/server';
 
 const url = '/api/v1/random-build';
+const headline = 'A random build for your next game';
 
 // Each draw brings the next champion, so a second draw would be noticed.
 function drawInTurn(...ids: string[]) {
@@ -22,14 +23,16 @@ function drawInTurn(...ids: string[]) {
 }
 
 const heading = async (name: string) => await screen.findByRole('heading', { level: 1, name });
+const centre = async (name: string) =>
+  await screen.findByRole('link', { name: `${name}: see this build` });
+const roll = () => screen.getByRole('button', { name: 'Roll a build' });
 
 describe('home', () => {
-  it('shows the champion and then the same build', async () => {
+  it('leads from the champion in the middle to its build', async () => {
     const counter = drawInTurn('Ahri', 'Zed');
     const { user } = await renderApp();
-    await heading('Ahri');
 
-    await user.click(screen.getByRole('link', { name: 'See the build' }));
+    await user.click(await centre('Ahri'));
 
     const items = await screen.findByRole('list', { name: 'Build items' });
     expect(within(items).getAllByRole('listitem')).toHaveLength(6);
@@ -39,33 +42,49 @@ describe('home', () => {
     expect(counter.requests).toBe(1);
   });
 
-  it('draws another champion on request', async () => {
-    drawInTurn('Ahri', 'Zed');
+  it('draws another build on request', async () => {
+    const counter = drawInTurn('Ahri', 'Zed');
     const { user } = await renderApp();
-    await heading('Ahri');
+    await centre('Ahri');
 
-    await user.click(screen.getByRole('button', { name: 'Another champion' }));
+    await user.click(roll());
 
     expect(await heading('Zed')).toBeInTheDocument();
+    expect(counter.requests).toBe(2);
   });
 
-  it('shows the site title and a retry when the draw fails', async () => {
+  it('stays up without a build', async () => {
     server.use(http.get(url, () => problem(503, 'catalog_not_ready')));
-    const { user } = await renderApp();
+    const { queryClient } = await renderApp();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('catalog is not ready');
-    expect(screen.getByRole('heading', { level: 1, name: 'Random Legends' })).toBeInTheDocument();
+    expect(await heading(headline)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(queryClient.isFetching()).toBe(0);
+    });
+    expect(screen.queryByRole('link', { name: /see this build/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(roll()).toBeInTheDocument();
+  });
 
-    server.resetHandlers();
-    await user.click(screen.getByRole('button', { name: 'Try again' }));
+  it('stays up without the catalog', async () => {
+    server.use(http.get('/api/v1/champions', () => problem(503, 'catalog_not_ready')));
+    const { queryClient } = await renderApp();
 
-    expect(await heading('Ahri')).toBeInTheDocument();
+    expect(await centre('Ahri')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(queryClient.isFetching()).toBe(0);
+    });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Get to know every champion/ })).toHaveAttribute(
+      'href',
+      '/champions',
+    );
   });
 
   it('shows the champions of the week', async () => {
     await renderApp();
 
-    expect(await screen.findByRole('link', { name: /Garen/ })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Garen' })).toHaveAttribute(
       'href',
       '/champions/Garen',
     );
@@ -77,17 +96,28 @@ describe('home', () => {
     await renderApp();
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Riot services are not available');
-    expect(await heading('Ahri')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'See the build' })).toBeInTheDocument();
+    expect(await centre('Ahri')).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Post 1/ })).toBeInTheDocument();
+  });
+
+  it('keeps working when the community is down', async () => {
+    server.use(http.get('/api/v1/posts', () => problem(500, 'unexpected')));
+
+    await renderApp();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+    expect(await screen.findByRole('link', { name: 'Garen' })).toBeInTheDocument();
+    expect(await centre('Ahri')).toBeInTheDocument();
   });
 
   it('is shown in Spanish', async () => {
     const { user } = await renderApp();
-    await heading('Ahri');
+    await heading(headline);
 
     await user.selectOptions(screen.getByRole('combobox'), 'es');
 
-    expect(screen.getByRole('link', { name: 'Ver la build' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tirar una build' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver campeones' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Gratis esta semana' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Build al azar' })).toBeInTheDocument();
   });

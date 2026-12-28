@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '#/modules/auth/hooks/use-current-user';
 import { useLogout } from '#/modules/auth/hooks/use-logout';
 import { FavouriteChampions } from '#/modules/champion/ui/components/FavouriteChampions';
+import { ProfileHero } from '#/modules/player/ui/components/ProfileHero';
 import { RiotSection } from '#/modules/player/ui/components/RiotSection';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { useDocumentTitle } from '#/shared/hooks/use-document-title';
@@ -27,18 +28,18 @@ export function ProfileView() {
       );
     }
     return (
-      <dl className="flex flex-col gap-4 wrap-anywhere lg:flex-row lg:gap-10">
+      <dl className="flex flex-col gap-4 wrap-anywhere wide:gap-x-10 wide:max-full:flex-row full:gap-y-3">
         <div>
           <dt className="text-sm text-muted">{t(($) => $.fields.username)}</dt>
-          <dd className="font-bold">{user.username}</dd>
+          <dd className="font-semibold">{user.username}</dd>
         </div>
         <div>
           <dt className="text-sm text-muted">{t(($) => $.fields.email)}</dt>
-          <dd className="font-bold">{user.email}</dd>
+          <dd className="font-semibold">{user.email}</dd>
         </div>
         <div>
           <dt className="text-sm text-muted">{t(($) => $.profile.memberSince)}</dt>
-          <dd className="font-bold">
+          <dd className="font-semibold">
             {new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(user.createdAt)}
           </dd>
         </div>
@@ -48,16 +49,19 @@ export function ProfileView() {
 
   return (
     <Container>
-      <h1 className="mt-4 mb-6 text-6xl">{t(($) => $.profile.title)}</h1>
-      <div className="flex flex-col items-start gap-6">
-        {account()}
-        <Button variant="outline" onClick={signOut} aria-disabled={isPending}>
-          {t(($) => $.nav.signOut)}
-        </Button>
-      </div>
-      <RiotSection />
-      <h2 className="mt-10 mb-4 text-4xl">{t(($) => $.profile.favourites)}</h2>
-      <FavouriteChampions />
+      <ProfileHero title={t(($) => $.profile.title)} />
+      <RiotSection>
+        <div>
+          <h2 className="mb-3 text-xl">{t(($) => $.profile.favourites)}</h2>
+          <FavouriteChampions />
+        </div>
+        <div className="flex flex-col items-start gap-4 panel">
+          {account()}
+          <Button variant="secondary" onClick={signOut} aria-disabled={isPending}>
+            {t(($) => $.nav.signOut)}
+          </Button>
+        </div>
+      </RiotSection>
     </Container>
   );
 }

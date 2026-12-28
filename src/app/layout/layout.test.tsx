@@ -39,7 +39,9 @@ describe('layout', () => {
 
     await user.click(backHome);
 
-    expect(await screen.findByRole('heading', { name: 'Ahri' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'A random build for your next game' }),
+    ).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByRole('main')).toHaveFocus();
     });

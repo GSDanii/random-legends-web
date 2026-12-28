@@ -23,31 +23,29 @@ export function PostsView() {
     (champion.error !== null && errorCodeOf(champion.error) === 'champion_not_found');
 
   const showAll = (
-    <Link to="/community" className="inline-flex min-h-11 items-center font-semibold underline">
+    <Link to="/community" className="text-link">
       {t(($) => $.list.showAll)}
     </Link>
   );
 
   return (
     <Container>
-      <div className="flex flex-wrap items-end justify-between gap-4 pt-4 pb-6">
-        <h1 className="text-6xl sm:text-8xl">{t(($) => $.list.title)}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1>{t(($) => $.list.title)}</h1>
         {/* Writing from here starts clean: an earlier build must not slip in. */}
         <ButtonLink to="/community/new" onClick={discard}>
           {t(($) => $.list.write)}
         </ButtonLink>
       </div>
       {isUnknown ? (
-        <div className="flex flex-col items-start gap-2 py-6">
-          <p role="alert" className="text-lg">
-            {t(($) => $.list.unknownChampion)}
-          </p>
+        <div className="flex flex-col items-start gap-2 panel">
+          <p role="alert">{t(($) => $.list.unknownChampion)}</p>
           {showAll}
         </div>
       ) : (
         <>
           {championId !== null && (
-            <div className="flex flex-wrap items-center gap-x-4 border-l-4 border-accent bg-panel px-4 py-1">
+            <div className="flex flex-wrap items-center gap-x-4 rounded-lg bg-accent/12 px-4">
               <p className="font-semibold">
                 {t(($) => $.list.filtered)} <span lang="en">{champion.data?.name}</span>
               </p>

@@ -16,7 +16,7 @@ export function TextField({ label, hint, error, action, ...props }: TextFieldPro
     <Field label={label} hint={hint} error={error}>
       {({ className, ...control }) => (
         <div className="flex gap-1">
-          <input {...control} className={`min-h-11 ${className}`} {...props} />
+          <input {...control} className={className} {...props} />
           {action}
         </div>
       )}

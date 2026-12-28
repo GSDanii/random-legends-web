@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
 import { Button } from './Button';
+import { buttonClassName } from './button-class-name';
 
 interface ConfirmActionProps {
   readonly label: string;
@@ -25,8 +26,7 @@ export function ConfirmAction({ label, isPending, error, onConfirm }: ConfirmAct
     (asking ? cancel : trigger).current?.focus();
   };
 
-  const className =
-    'min-h-11 cursor-pointer border border-line px-4 text-sm font-semibold hover:border-fg aria-disabled:cursor-progress aria-disabled:opacity-60';
+  const className = buttonClassName('secondary');
 
   return (
     <div className="flex flex-col items-start gap-2">

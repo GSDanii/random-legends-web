@@ -13,17 +13,19 @@ export function NewPostView() {
 
   return (
     <Container>
-      <div className="mx-auto max-w-2xl">
-        <h1 className="mt-4 mb-6 text-6xl">{t(($) => $.form.newTitle)}</h1>
-        <PostForm
-          postId={null}
-          defaultValues={{ title: '', body: '' }}
-          build={build}
-          noBuildNote={t(($) => $.form.noDraft)}
-          submitLabel={t(($) => $.form.publish)}
-          onRemoveBuild={discard}
-          onSaved={(id) => void navigate(`/community/${id}`, { replace: true })}
-        />
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+        <h1>{t(($) => $.form.newTitle)}</h1>
+        <div className="panel nav:p-6">
+          <PostForm
+            postId={null}
+            defaultValues={{ title: '', body: '' }}
+            build={build}
+            noBuildNote={t(($) => $.form.noDraft)}
+            submitLabel={t(($) => $.form.publish)}
+            onRemoveBuild={discard}
+            onSaved={(id) => void navigate(`/community/${id}`, { replace: true })}
+          />
+        </div>
       </div>
     </Container>
   );
