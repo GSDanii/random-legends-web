@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { ApiError } from '#/shared/domain/api-error';
 import { errorCodeOf } from '#/shared/domain/error-code-of';
+import { retryAfterOf } from '#/shared/domain/retry-after-of';
 
 interface FormFailureProps {
   readonly error: Error;
@@ -9,14 +9,12 @@ interface FormFailureProps {
 export function FormFailure({ error }: FormFailureProps) {
   const { t } = useTranslation();
   const code = errorCodeOf(error);
-  const wait = error instanceof ApiError ? error.retryAfterSeconds : null;
+  const wait = retryAfterOf(error);
 
   return (
     <p role="alert" className="font-semibold text-lose">
       {t(($) => $.errors[code])}
-      {code === 'too_many_requests' &&
-        wait !== null &&
-        ` ${t(($) => $.common.retryAfter, { count: wait })}`}
+      {wait !== null && ` ${t(($) => $.common.retryAfter, { count: wait })}`}
     </p>
   );
 }
