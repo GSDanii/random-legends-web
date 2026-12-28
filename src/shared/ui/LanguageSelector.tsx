@@ -1,0 +1,32 @@
+import { useId } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '#/shared/hooks/use-language';
+import { isLanguage, LANGUAGES } from '#/shared/domain/language';
+
+export function LanguageSelector() {
+  const { t } = useTranslation();
+  const { language, changeLanguage } = useLanguage();
+  const id = useId();
+
+  return (
+    <div>
+      <label htmlFor={id} className="sr-only">
+        {t(($) => $.language.label)}
+      </label>
+      <select
+        id={id}
+        value={language}
+        onChange={({ target }) => {
+          if (isLanguage(target.value)) changeLanguage(target.value);
+        }}
+        className="min-h-11 border border-line bg-panel px-3 text-sm font-semibold"
+      >
+        {LANGUAGES.map((option) => (
+          <option key={option} value={option} lang={option}>
+            {t(($) => $.language[option])}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
