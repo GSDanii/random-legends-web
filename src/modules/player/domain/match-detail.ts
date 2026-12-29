@@ -2,16 +2,10 @@ import type { LeagueEntry } from '#/modules/player/domain/league';
 import {
   resultOf,
   type MatchChampion,
-  type MatchItem,
+  type MatchPicture,
   type MatchResult,
 } from '#/modules/player/domain/match';
-
-export interface RiotId {
-  readonly gameName: string;
-  readonly tagLine: string;
-}
-
-export const riotIdText = ({ gameName, tagLine }: RiotId): string => `${gameName}#${tagLine}`;
+import type { RiotId } from '#/modules/player/domain/riot-account';
 
 export interface Participant {
   readonly number: number;
@@ -28,7 +22,7 @@ export interface Participant {
   readonly minions: number;
   readonly damage: number;
   readonly gold: number;
-  readonly items: readonly MatchItem[];
+  readonly items: readonly MatchPicture[];
 }
 
 export interface MatchDetail {

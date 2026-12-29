@@ -1,15 +1,19 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { clockOf, isPosition, modeOf, resultOf, type Match } from '#/modules/player/domain/match';
 import {
-  killParticipationOf,
-  teamsOf,
-  type MatchDetail,
-} from '#/modules/player/domain/match-detail';
-import { highlightsOf, perMinute } from '#/modules/player/domain/match-highlights';
+  clockOf,
+  isPosition,
+  modeOf,
+  multiKillOf,
+  perMinute,
+  resultOf,
+  type Match,
+} from '#/modules/player/domain/match';
+import { ChampionPortrait } from '#/modules/player/ui/components/ChampionPortrait';
 import { Kda } from '#/modules/player/ui/components/Kda';
 import { MatchItems } from '#/modules/player/ui/components/MatchItems';
 import { MatchLineup } from '#/modules/player/ui/components/MatchLineup';
+import { MatchLoadout } from '#/modules/player/ui/components/MatchLoadout';
 import { BACKGROUNDS, RINGS, TEXTS } from '#/modules/player/ui/components/result-styles';
 import { Stat } from '#/modules/player/ui/components/Stat';
 import { useLanguage } from '#/shared/hooks/use-language';
@@ -18,23 +22,18 @@ import { Tag } from '#/shared/ui/Tag';
 interface MatchCardProps {
   readonly match: Match;
   readonly to?: string;
-  // Everyone who played it. The card is complete without it, so it can come later or never.
-  readonly detail?: MatchDetail | undefined;
+  readonly showsTeams?: boolean;
 }
 
-export function MatchCard({ match, to, detail }: MatchCardProps) {
+export function MatchCard({ match, to, showsTeams = false }: MatchCardProps) {
   const { t } = useTranslation('player');
   const { language } = useLanguage();
-  const { champion, position, startedAt, minions, durationSeconds } = match;
+  const { champion, position, startedAt, minions, durationSeconds, highlights } = match;
+  const { visionScore, killParticipation } = match;
   const result = resultOf(match);
   const mode = modeOf(match.queueId);
-  const icon = `size-13 shrink-0 rounded-lg bg-raised ring-2 nav:size-16 ${RINGS[result]}`;
+  const multiKill = multiKillOf(match);
   const name = champion?.name ?? t(($) => $.matches.unknownChampion);
-  const participants = detail?.participants ?? [];
-  const player = participants.find(({ isYou }) => isYou);
-  const teamKills = teamsOf(participants).find(({ isYours }) => isYours)?.kills ?? 0;
-  const participation = player ? killParticipationOf(player, teamKills) : null;
-  const highlights = player && result !== 'remake' ? highlightsOf(player, participants) : [];
   const number = new Intl.NumberFormat(language);
   const percent = new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 0 });
 
@@ -42,11 +41,18 @@ export function MatchCard({ match, to, detail }: MatchCardProps) {
     <li
       className={`relative flex items-start gap-3 rounded-lg border-l-4 bg-linear-to-r to-panel to-70% p-3 transition nav:gap-4 nav:p-4 ${to === undefined ? '' : 'hover:brightness-125'} ${BACKGROUNDS[result]}`}
     >
-      {champion ? (
-        <img src={champion.imageUrl} alt="" className={icon} />
-      ) : (
-        <span aria-hidden="true" className={icon} />
-      )}
+      <div className="flex shrink-0 flex-col gap-3 nav:flex-row nav:gap-2">
+        <ChampionPortrait
+          champion={champion}
+          level={match.level}
+          className={`size-13 ring-2 nav:size-16 ${RINGS[result]}`}
+        />
+        <MatchLoadout
+          spells={match.spells}
+          runes={match.runes}
+          iconClassName="size-6 nav:size-7.5"
+        />
+      </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5">
         <div className="leading-snug">
           <p className="flex flex-wrap items-baseline gap-x-2 text-base font-bold">
@@ -76,23 +82,25 @@ export function MatchCard({ match, to, detail }: MatchCardProps) {
             </time>
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 nav:gap-x-3.5">
           <Kda stats={match} />
-          {player && (
-            <>
-              <Stat
-                value={number.format(perMinute(player.damage, durationSeconds))}
-                label={t(($) => $.match.damagePerMinute)}
-              />
-              <Stat
-                value={number.format(perMinute(player.gold, durationSeconds))}
-                label={t(($) => $.match.goldPerMinute)}
-              />
-            </>
-          )}
+          <Stat
+            value={number.format(perMinute(match.damage, durationSeconds))}
+            label={t(($) => $.match.damagePerMinute)}
+          />
+          <Stat
+            value={number.format(perMinute(match.gold, durationSeconds))}
+            label={t(($) => $.match.goldPerMinute)}
+          />
           <Stat value={String(minions)} label={t(($) => $.matches.minions, { count: minions })} />
-          {participation !== null && (
-            <Stat value={percent.format(participation)} label={t(($) => $.match.participation)} />
+          {visionScore !== null && (
+            <Stat value={number.format(visionScore)} label={t(($) => $.matches.vision)} />
+          )}
+          {killParticipation !== null && (
+            <Stat
+              value={percent.format(killParticipation)}
+              label={t(($) => $.match.participation)}
+            />
           )}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -101,8 +109,9 @@ export function MatchCard({ match, to, detail }: MatchCardProps) {
             className="flex flex-wrap gap-1.5"
             iconClassName="size-7 rounded-[7px]"
           />
-          {highlights.length > 0 && (
+          {(multiKill !== null || highlights.length > 0) && (
             <p className="flex flex-wrap gap-1.5">
+              {multiKill !== null && <Tag tone="accent">{t(($) => $.multiKills[multiKill])}</Tag>}
               {highlights.map((highlight) => (
                 <Tag key={highlight} tone="gold">
                   {t(($) => $.highlights[highlight])}
@@ -112,7 +121,7 @@ export function MatchCard({ match, to, detail }: MatchCardProps) {
           )}
         </div>
       </div>
-      <MatchLineup participants={participants} />
+      {showsTeams && <MatchLineup lineup={match.lineup} />}
     </li>
   );
 }

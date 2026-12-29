@@ -111,12 +111,22 @@ export const playerEs = {
     minions_one: 'súbdito',
     minions_other: 'súbditos',
     items: 'Objetos',
+    level: 'Nivel',
+    loadout: 'Hechizos y runas',
+    vision: 'visión',
   },
   highlights: {
     damage: 'Más daño',
     gold: 'Más oro',
     kills: 'Más asesinatos',
     assists: 'Más asistencias',
+    vision: 'Más visión',
+  },
+  multiKills: {
+    double: 'Doble asesinato',
+    triple: 'Triple asesinato',
+    quadra: 'Cuádruple asesinato',
+    penta: 'Pentakill',
   },
   form: {
     games_one: 'Última partida',

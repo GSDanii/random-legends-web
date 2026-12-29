@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import type { LeagueEntry } from '#/modules/player/domain/league';
 import { startSession } from '#/shared/infra/session/session-store';
-import { match, matchDetail, matchPage, participant, riotAccount, tokens } from '#/test/fixtures';
+import { lineupPlayer, match, matchPage, riotAccount, tokens } from '#/test/fixtures';
 import { problem } from '#/test/problem';
 import { renderApp } from '#/test/render-app';
 import { server } from '#/test/server';
@@ -28,7 +28,6 @@ function linked(pages = [[match('EUW1_1')]], entries: readonly LeagueEntry[] = [
   server.use(
     http.get(base, () => HttpResponse.json(riotAccount())),
     http.get(`${base}/league`, () => HttpResponse.json({ items: entries })),
-    http.get(`${base}/matches/:matchId`, () => problem(503, 'riot_unavailable')),
     http.get(`${base}/matches`, ({ request }) => {
       const page = Number(new URL(request.url).searchParams.get('page'));
       return HttpResponse.json(matchPage(pages[page - 1] ?? []));
@@ -101,7 +100,6 @@ describe('riot account', () => {
     server.use(
       http.get(base, () => HttpResponse.json(account)),
       http.get(`${base}/league`, () => HttpResponse.json({ items: [] })),
-      http.get(`${base}/matches/:matchId`, () => problem(503, 'riot_unavailable')),
       http.get(`${base}/matches`, () =>
         HttpResponse.json(
           matchPage([
@@ -213,41 +211,88 @@ describe('riot account', () => {
     expect(screen.queryByRole('img', { name: 'Without picture' })).not.toBeInTheDocument();
   });
 
-  it('shows who played a match and what stood out in it', async () => {
-    linked();
+  it('shows who played a match and what stood out, asking only for the list', async () => {
+    const details: string[] = [];
+    linked([
+      [
+        match('EUW1_1', {
+          damage: 30_000,
+          gold: 9000,
+          visionScore: 48,
+          largestMultiKill: 5,
+          killParticipation: 0.75,
+          highlights: ['damage', 'vision'],
+          lineup: [
+            lineupPlayer(1, { team: 200, riotId: null }),
+            lineupPlayer(2),
+            lineupPlayer(3, { isOwner: true }),
+          ],
+        }),
+      ],
+    ]);
     server.use(
-      http.get(`${base}/matches/:matchId`, () =>
-        HttpResponse.json(
-          matchDetail(
-            'EUW1_1',
-            [
-              participant(1, { isYou: true, kills: 6, assists: 2, damage: 30_000, gold: 9000 }),
-              participant(2, { kills: 2, assists: 6 }),
-              participant(3, { team: 200, win: false, riotId: null }),
-            ],
-            { durationSeconds: 1865 },
-          ),
-        ),
-      ),
+      http.get(`${base}/matches/:matchId`, ({ request }) => {
+        details.push(request.url);
+        return problem(503, 'riot_unavailable');
+      }),
     );
     await renderProfile();
 
     const yours = within(await screen.findByRole('list', { name: 'Your team' }));
     expect(yours.getAllByRole('listitem').map((row) => row.textContent)).toEqual([
-      'Player 1',
       'Player 2',
+      'Player 3',
     ]);
     expect(
       within(screen.getByRole('list', { name: 'Enemy team' })).getByText('Hidden'),
     ).toBeInTheDocument();
     expect(screen.getByText('965')).toBeInTheDocument();
     expect(screen.getByText('290')).toBeInTheDocument();
-    expect(screen.getByText('100%', { selector: 'p > span' })).toBeInTheDocument();
+    expect(screen.getByText('48')).toBeInTheDocument();
+    expect(screen.getByText('75%')).toBeInTheDocument();
+    expect(screen.getByText('Pentakill')).toBeInTheDocument();
     expect(screen.getByText('Most damage')).toBeInTheDocument();
-    expect(screen.getByText('Most kills')).toBeInTheDocument();
-    // Shared with another player, so nobody had the most.
+    expect(screen.getByText('Most vision')).toBeInTheDocument();
     expect(screen.queryByText('Most gold')).not.toBeInTheDocument();
-    expect(screen.queryByText('Most assists')).not.toBeInTheDocument();
+    expect(details).toEqual([]);
+  });
+
+  it('shows the level, the summoner spells and the runes of a match', async () => {
+    linked();
+    await renderProfile();
+
+    const loadout = within(await screen.findByRole('group', { name: 'Spells and runes' }));
+    expect(loadout.getAllByRole('img').map((icon) => icon.getAttribute('alt'))).toEqual([
+      'Flash',
+      'Ignite',
+      'Electrocute',
+      'Sorcery',
+    ]);
+    expect(screen.getByText('Level').parentElement).toHaveTextContent('Level 16');
+  });
+
+  it('leaves out what Riot did not send, and the multikills of a remake', async () => {
+    linked([
+      [
+        match('EUW1_1', {
+          remake: true,
+          level: null,
+          spells: [],
+          runes: null,
+          visionScore: null,
+          killParticipation: null,
+          largestMultiKill: 2,
+        }),
+      ],
+    ]);
+    await renderProfile();
+
+    expect(await screen.findByText('Remake')).toBeInTheDocument();
+    expect(screen.queryByText('Level')).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Spells and runes' })).not.toBeInTheDocument();
+    expect(screen.queryByText('vision')).not.toBeInTheDocument();
+    expect(screen.queryByText('participation')).not.toBeInTheDocument();
+    expect(screen.queryByText('Double kill')).not.toBeInTheDocument();
   });
 
   it('sums up the latest matches without remakes or Arena', async () => {

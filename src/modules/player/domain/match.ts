@@ -1,3 +1,5 @@
+import type { RiotId } from '#/modules/player/domain/riot-account';
+
 export type MatchType = 'ranked' | 'normal';
 
 export const MATCH_TYPES: readonly MatchType[] = ['ranked', 'normal'];
@@ -47,10 +49,28 @@ export interface MatchChampion {
   readonly imageUrl: string;
 }
 
-export interface MatchItem {
+// The catalogue may not know its name, or not have it at all.
+export interface MatchPicture {
   readonly id: number;
   readonly name: string | null;
   readonly imageUrl: string | null;
+}
+
+// What a player did more than anyone else in the match.
+export type Highlight = 'damage' | 'gold' | 'kills' | 'assists' | 'vision';
+
+export interface LineupPlayer {
+  readonly number: number;
+  readonly team: number;
+  readonly riotId: RiotId | null;
+  readonly champion: MatchChampion | null;
+  // The player whose matches are listed.
+  readonly isOwner: boolean;
+}
+
+export interface RunesSummary {
+  readonly keystone: MatchPicture;
+  readonly secondary: MatchPicture;
 }
 
 export interface Match {
@@ -64,7 +84,18 @@ export interface Match {
   readonly deaths: number;
   readonly assists: number;
   readonly minions: number;
-  readonly items: readonly MatchItem[];
+  readonly items: readonly MatchPicture[];
+  // Null when Riot does not send it.
+  readonly level: number | null;
+  readonly spells: readonly MatchPicture[];
+  readonly runes: RunesSummary | null;
+  readonly damage: number;
+  readonly gold: number;
+  readonly visionScore: number | null;
+  readonly largestMultiKill: number | null;
+  readonly killParticipation: number | null;
+  readonly highlights: readonly Highlight[];
+  readonly lineup: readonly LineupPlayer[];
   readonly durationSeconds: number;
   readonly startedAt: Date;
 }
@@ -83,6 +114,42 @@ export const kdaOf = ({
   assists,
 }: Pick<Match, 'kills' | 'deaths' | 'assists'>): number | null =>
   deaths === 0 ? null : (kills + assists) / deaths;
+
+export const perMinute = (total: number, durationSeconds: number): number =>
+  durationSeconds === 0 ? 0 : Math.round((total * 60) / durationSeconds);
+
+export type MultiKill = 'double' | 'triple' | 'quadra' | 'penta';
+
+const MULTI_KILLS: Partial<Record<number, MultiKill>> = {
+  2: 'double',
+  3: 'triple',
+  4: 'quadra',
+  5: 'penta',
+};
+
+export function multiKillOf({
+  remake,
+  largestMultiKill,
+}: Pick<Match, 'remake' | 'largestMultiKill'>): MultiKill | null {
+  if (remake || largestMultiKill === null) return null;
+  return MULTI_KILLS[largestMultiKill] ?? null;
+}
+
+export interface LineupTeam {
+  readonly team: number;
+  readonly isOwners: boolean;
+  readonly players: readonly LineupPlayer[];
+}
+
+// The team of the owner first.
+export function lineupTeamsOf(lineup: readonly LineupPlayer[]): LineupTeam[] {
+  return [...new Set(lineup.map(({ team }) => team))]
+    .map((team) => {
+      const players = lineup.filter((player) => player.team === team);
+      return { team, isOwners: players.some(({ isOwner }) => isOwner), players };
+    })
+    .sort((a, b) => Number(b.isOwners) - Number(a.isOwners));
+}
 
 export const clockOf = (seconds: number): string =>
   `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`;

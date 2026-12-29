@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import type { MatchItem } from '#/modules/player/domain/match';
+import type { MatchPicture } from '#/modules/player/domain/match';
 
 interface MatchItemsProps {
-  readonly items: readonly MatchItem[];
+  readonly items: readonly MatchPicture[];
   readonly className: string;
   readonly iconClassName: string;
 }

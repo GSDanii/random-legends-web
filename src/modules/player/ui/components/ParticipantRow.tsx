@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import {
-  killParticipationOf,
-  riotIdText,
-  type Participant,
-} from '#/modules/player/domain/match-detail';
+import { killParticipationOf, type Participant } from '#/modules/player/domain/match-detail';
+import { riotIdText } from '#/modules/player/domain/riot-account';
 import { Kda } from '#/modules/player/ui/components/Kda';
 import { MatchItems } from '#/modules/player/ui/components/MatchItems';
 import { BARS } from '#/modules/player/ui/components/result-styles';

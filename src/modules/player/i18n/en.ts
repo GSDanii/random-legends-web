@@ -39,12 +39,22 @@ export const playerEn: PlayerMessages = {
     minions_one: 'minion',
     minions_other: 'minions',
     items: 'Items',
+    level: 'Level',
+    loadout: 'Spells and runes',
+    vision: 'vision',
   },
   highlights: {
     damage: 'Most damage',
     gold: 'Most gold',
     kills: 'Most kills',
     assists: 'Most assists',
+    vision: 'Most vision',
+  },
+  multiKills: {
+    double: 'Double kill',
+    triple: 'Triple kill',
+    quadra: 'Quadra kill',
+    penta: 'Pentakill',
   },
   form: {
     games_one: 'Last match',
