@@ -15,6 +15,8 @@ test('keeps the drawn build through the registration needed to publish it', asyn
   await page.getByRole('button', { name: 'Publish this build' }).click();
   await expect(page).toHaveURL('/login?next=%2Fcommunity%2Fnew');
   await page.getByRole('link', { name: 'Create one' }).click();
+  // The sign in form also has an email, and stays until the next page has loaded.
+  await expect(page.getByRole('heading', { level: 1, name: 'Create account' })).toBeVisible();
   await fillRegistration(page, newAccount());
 
   await expect(page).toHaveURL('/community/new');
