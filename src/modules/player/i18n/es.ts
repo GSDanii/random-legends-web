@@ -1,6 +1,7 @@
 import type { FieldProblem } from '#/modules/player/domain/forms';
 import type { Tier } from '#/modules/player/domain/league';
 import type { MatchMode, MatchResult, MatchType, Position } from '#/modules/player/domain/match';
+import type { Objective } from '#/modules/player/domain/match-detail';
 import type { Platform } from '#/modules/player/domain/riot-account';
 
 const problems: Record<FieldProblem, string> = {
@@ -65,6 +66,15 @@ const results: Record<MatchResult, string> = {
   win: 'Victoria',
   loss: 'Derrota',
   remake: 'Repetida',
+};
+
+const objectives: Record<Objective, string> = {
+  towers: 'Torres',
+  dragons: 'Dragones',
+  voidgrubs: 'Larvas del vacío',
+  heralds: 'Heraldos',
+  barons: 'Barones',
+  atakhan: 'Atakhan',
 };
 
 const types: Record<MatchType, string> = {
@@ -159,7 +169,17 @@ export const playerEs = {
     gold: 'oro',
     damage: 'daño',
     unlinked: 'Enlaza tu cuenta de Riot desde el perfil para ver tus partidas.',
+    details: 'Más datos de {{player}}',
+    objectives: 'Objetivos',
+    bans: 'Bloqueos',
+    runes: 'Runas',
+    unknownRune: 'Runa desconocida',
+    wardsPlaced: 'centinelas puestos',
+    wardsKilled: 'centinelas destruidos',
+    controlWards: 'centinelas de control',
+    damageTaken: 'daño recibido',
   },
+  objectives,
   types,
   results,
   modes,

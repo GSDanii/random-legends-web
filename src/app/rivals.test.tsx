@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
-import type { Participant } from '#/modules/player/domain/match-detail';
+import type { Participant, TeamFacts } from '#/modules/player/domain/match-detail';
 import { startSession } from '#/shared/infra/session/session-store';
 import {
   lineupPlayer,
@@ -124,6 +124,91 @@ describe('rivals', () => {
     expect(teams.map((team) => team.textContent)).toEqual(['Team 1', 'Team 2', 'Team 3']);
     expect((await section('Team 1')).getByText('You')).toBeInTheDocument();
     expect((await section('Team 3')).getByText('—')).toBeInTheDocument();
+  });
+
+  it('shows the objectives and the bans of each team', async () => {
+    const facts = (team: number, towers: number, bans: TeamFacts['bans']): TeamFacts => ({
+      team,
+      objectives: {
+        towers,
+        dragons: 0,
+        barons: 0,
+        heralds: team === 200 ? 1 : 0,
+        voidgrubs: null,
+        atakhan: null,
+      },
+      bans,
+    });
+    const lux = { id: 'Lux', name: 'Lux', imageUrl: 'https://images.test/Lux.png' };
+    linked();
+    server.use(
+      http.get(`${base}/matches/:matchId`, () =>
+        HttpResponse.json(
+          matchDetail('EUW1_1', twoTeams, {
+            teams: [facts(100, 9, [lux, null]), facts(200, 2, [])],
+          }),
+        ),
+      ),
+    );
+    await renderSignedIn(matchUrl);
+
+    const yours = await section('Your team');
+    const enemy = await section('Enemy team');
+    const objectivesIn = (team: typeof yours) =>
+      within(team.getByRole('list', { name: 'Objectives' }))
+        .getAllByRole('listitem')
+        .map((row) => row.textContent);
+    expect(objectivesIn(yours)).toEqual(['Towers 9', 'Heralds 0']);
+    expect(objectivesIn(enemy)).toEqual(['Towers 2', 'Heralds 1']);
+    const bans = within(yours.getByRole('list', { name: 'Bans' }));
+    expect(bans.getByRole('img', { name: 'Lux' })).toBeInTheDocument();
+    expect(bans.getByText('Unknown champion')).toBeInTheDocument();
+    expect(enemy.queryByRole('list', { name: 'Bans' })).not.toBeInTheDocument();
+  });
+
+  it('opens and closes the rest of the data of a player with the keyboard', async () => {
+    linked([participant(1, { isYou: true, largestMultiKill: 3 }), participant(2, { team: 200 })]);
+    const { user } = await renderSignedIn(matchUrl);
+    const toggle = await screen.findByRole('button', { name: 'More about Player 1#TEST' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('damage taken')).not.toBeInTheDocument();
+
+    toggle.focus();
+    await user.keyboard('{Enter}');
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const row = within(rowOf('damage taken'));
+    for (const text of ['28,000', '17', '11', 'Triple kill', 'Precision', 'Conqueror', 'Triumph']) {
+      expect(row.getByText(text)).toBeInTheDocument();
+    }
+    expect(row.getByText('Second Wind')).toBeInTheDocument();
+    expect(screen.getAllByText('damage taken')).toHaveLength(1);
+
+    await user.keyboard(' ');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('damage taken')).not.toBeInTheDocument();
+  });
+
+  it('has nothing to open for a player of an old match', async () => {
+    linked([
+      participant(1, {
+        isYou: true,
+        spells: [],
+        runes: null,
+        level: null,
+        visionScore: null,
+        wardsPlaced: null,
+        wardsKilled: null,
+        controlWards: null,
+        damageTaken: null,
+        largestMultiKill: null,
+      }),
+    ]);
+    await renderSignedIn(matchUrl);
+    await screen.findByText('You');
+
+    expect(screen.queryByRole('button', { name: /More about/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Spells and runes' })).not.toBeInTheDocument();
   });
 
   it('shows both teams in the matches of a rival, without calling any of them yours', async () => {

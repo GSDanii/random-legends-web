@@ -1,4 +1,4 @@
-import type { LineupPlayer } from '#/modules/player/domain/match';
+import type { LineupPlayer, MatchPicture } from '#/modules/player/domain/match';
 import type { Participant } from '#/modules/player/domain/match-detail';
 import type { UserDto } from '#/modules/auth/infra/auth.dto';
 import type { RandomBuildDto } from '#/modules/build/infra/build.dto';
@@ -163,6 +163,12 @@ export const lineupPlayer = (
 
 export const matchPage = (items: readonly MatchDto[]) => ({ items, page: 1, pageSize: 5 });
 
+const picture = (id: number, name: string): MatchPicture => ({
+  id,
+  name,
+  imageUrl: `https://images.test/${name}.png`,
+});
+
 export const participant = (number: number, changes: Partial<Participant> = {}): Participant => ({
   number,
   team: 100,
@@ -179,6 +185,24 @@ export const participant = (number: number, changes: Partial<Participant> = {}):
   damage: 10_000,
   gold: 9000,
   items: [{ id: 1, name: 'Garen Boots', imageUrl: 'https://images.test/item-1.png' }],
+  spells: [{ id: 4, name: 'Flash', imageUrl: 'https://images.test/Flash.png' }],
+  runes: {
+    primary: {
+      style: picture(8000, 'Precision'),
+      selections: [picture(8010, 'Conqueror'), picture(9111, 'Triumph')],
+    },
+    secondary: {
+      style: picture(8400, 'Resolve'),
+      selections: [picture(8444, 'Second Wind')],
+    },
+  },
+  level: 15,
+  visionScore: 17,
+  wardsPlaced: 11,
+  wardsKilled: 3,
+  controlWards: 2,
+  damageTaken: 28_000,
+  largestMultiKill: 1,
   ...changes,
 });
 
@@ -192,5 +216,6 @@ export const matchDetail = (
   durationSeconds: 1865,
   startedAt: '2026-04-15T18:30:00.000Z',
   participants,
+  teams: null,
   ...changes,
 });

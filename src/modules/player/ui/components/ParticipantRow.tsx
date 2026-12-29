@@ -1,14 +1,24 @@
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { killParticipationOf, type Participant } from '#/modules/player/domain/match-detail';
+import {
+  hasDetailsOf,
+  killParticipationOf,
+  runesSummaryOf,
+  type Participant,
+} from '#/modules/player/domain/match-detail';
 import { riotIdText } from '#/modules/player/domain/riot-account';
+import { ChampionPortrait } from '#/modules/player/ui/components/ChampionPortrait';
 import { Kda } from '#/modules/player/ui/components/Kda';
 import { MatchItems } from '#/modules/player/ui/components/MatchItems';
+import { MatchLoadout } from '#/modules/player/ui/components/MatchLoadout';
+import { ParticipantDetails } from '#/modules/player/ui/components/ParticipantDetails';
 import { BARS } from '#/modules/player/ui/components/result-styles';
 import { Stat } from '#/modules/player/ui/components/Stat';
 import type { MatchResult } from '#/modules/player/domain/match';
 import { participantPath } from '#/modules/player/ui/paths';
 import { useLanguage } from '#/shared/hooks/use-language';
+import { Icon } from '#/shared/ui/Icon';
 import { Tag } from '#/shared/ui/Tag';
 
 interface ParticipantRowProps {
@@ -31,7 +41,9 @@ export function ParticipantRow({
   const { champion, riotId, isYou, minions, gold, damage } = participant;
   const participation = killParticipationOf(participant, teamKills);
   const number = new Intl.NumberFormat(language);
-  const icon = 'size-10.5 shrink-0 rounded-lg bg-raised';
+  const championName = champion?.name ?? t(($) => $.matches.unknownChampion);
+  const [isOpen, setIsOpen] = useState(false);
+  const detailsId = useId();
 
   const player = () => {
     if (isYou) {
@@ -57,25 +69,24 @@ export function ParticipantRow({
 
   return (
     <li
-      className={`grid grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1.35fr)] items-center gap-x-2 gap-y-2 rounded-md px-2 py-2.5 max-wide:items-start wide:grid-cols-[minmax(0,1fr)_8.5rem_5.5rem_4.5rem_5.5rem_3.5rem_6.5rem] wide:gap-x-3 full:grid-cols-[minmax(0,1fr)_14.5rem_5.5rem_5rem_6rem_4rem_8rem] ${isYou ? 'bg-accent/11' : 'hover:bg-raised max-wide:bg-background/40'}`}
+      className={`grid grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1.35fr)] items-center gap-x-2 gap-y-2 rounded-md px-2 py-2.5 max-wide:items-start wide:grid-cols-[minmax(0,1fr)_8.5rem_5.5rem_4.5rem_5.5rem_3.5rem_5.5rem_2.25rem] wide:gap-x-3 full:grid-cols-[minmax(0,1fr)_15.75rem_5.5rem_5rem_6rem_4rem_7rem_2.25rem] ${isYou ? 'bg-accent/11' : 'hover:bg-raised max-wide:bg-background/40'}`}
     >
-      <div className="col-span-3 flex min-w-0 items-center gap-3 wide:col-span-1">
-        {champion ? (
-          <img src={champion.imageUrl} alt="" className={icon} />
-        ) : (
-          <span aria-hidden="true" className={icon} />
-        )}
+      <div className="col-span-3 flex min-w-0 items-center gap-2 nav:gap-3 wide:col-span-1">
+        <ChampionPortrait champion={champion} level={participant.level} className="size-11" />
+        <MatchLoadout
+          spells={participant.spells}
+          runes={runesSummaryOf(participant.runes)}
+          iconClassName="size-5"
+        />
         <div className="min-w-0 leading-snug wrap-anywhere">
           <p className="font-semibold">{player()}</p>
-          <p className="text-sm text-muted">
-            {champion?.name ?? t(($) => $.matches.unknownChampion)}
-          </p>
+          <p className="text-sm text-muted">{championName}</p>
         </div>
       </div>
-      <div className="col-span-4 row-start-2 wide:col-span-1 wide:row-start-auto">
+      <div className="col-span-3 row-start-2 wide:col-span-1 wide:row-start-auto">
         <MatchItems
           items={participant.items}
-          className="flex flex-wrap gap-1.5"
+          className="flex flex-wrap gap-1"
           iconClassName="size-7 rounded-[7px]"
         />
       </div>
@@ -113,6 +124,27 @@ export function ParticipantRow({
           />
         </div>
       </div>
+      {hasDetailsOf(participant) && (
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={isOpen ? detailsId : undefined}
+          aria-label={t(($) => $.match.details, {
+            player: riotId ? riotIdText(riotId) : championName,
+          })}
+          className="col-start-4 row-start-2 flex size-9 items-center justify-center justify-self-end rounded-full bg-tint-hover text-on-tint transition hover:bg-vivid hover:text-on-vivid wide:col-start-8 wide:row-start-1"
+          onClick={() => {
+            setIsOpen(!isOpen);
+          }}
+        >
+          <Icon name="chevron" className={`transition ${isOpen ? 'rotate-180' : ''}`} />
+        </button>
+      )}
+      {isOpen && (
+        <div id={detailsId} className="col-span-full mt-1.5">
+          <ParticipantDetails participant={participant} />
+        </div>
+      )}
     </li>
   );
 }
