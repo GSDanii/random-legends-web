@@ -77,6 +77,8 @@ export const playerEn: PlayerMessages = {
     backToMatch: 'Back to match',
     yourTeam: 'Your team',
     enemyTeam: 'Enemy team',
+    theirTeam: 'Their team',
+    opposingTeam: 'Opposing team',
     team: 'Team {{number}}',
     you: 'You',
     hidden: 'Hidden player',

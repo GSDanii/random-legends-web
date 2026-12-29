@@ -149,6 +149,8 @@ export const playerEs = {
     backToMatch: 'Volver a la partida',
     yourTeam: 'Tu equipo',
     enemyTeam: 'Equipo rival',
+    theirTeam: 'Su equipo',
+    opposingTeam: 'Equipo contrario',
     team: 'Equipo {{number}}',
     you: 'Tú',
     hidden: 'Jugador oculto',

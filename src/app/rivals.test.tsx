@@ -3,7 +3,15 @@ import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import type { Participant } from '#/modules/player/domain/match-detail';
 import { startSession } from '#/shared/infra/session/session-store';
-import { match, matchDetail, matchPage, participant, riotAccount, tokens } from '#/test/fixtures';
+import {
+  lineupPlayer,
+  match,
+  matchDetail,
+  matchPage,
+  participant,
+  riotAccount,
+  tokens,
+} from '#/test/fixtures';
 import { problem } from '#/test/problem';
 import { renderApp } from '#/test/render-app';
 import { server } from '#/test/server';
@@ -116,6 +124,24 @@ describe('rivals', () => {
     expect(teams.map((team) => team.textContent)).toEqual(['Team 1', 'Team 2', 'Team 3']);
     expect((await section('Team 1')).getByText('You')).toBeInTheDocument();
     expect((await section('Team 3')).getByText('—')).toBeInTheDocument();
+  });
+
+  it('shows both teams in the matches of a rival, without calling any of them yours', async () => {
+    linked();
+    const lineup = [lineupPlayer(1, { isOwner: true }), lineupPlayer(2, { team: 200 })];
+    server.use(
+      http.get(`${base}/matches/:matchId/participants/:number/matches`, () =>
+        HttpResponse.json(matchPage([match('EUW1_11', { lineup })])),
+      ),
+    );
+    await renderSignedIn(`${matchUrl}/players/1`);
+
+    const theirs = within(await screen.findByRole('list', { name: 'Their team' }));
+    expect(theirs.getByText('Player 1')).toBeInTheDocument();
+    const opposing = within(screen.getByRole('list', { name: 'Opposing team' }));
+    expect(opposing.getByText('Player 2')).toBeInTheDocument();
+    expect(screen.queryByText('Your team')).not.toBeInTheDocument();
+    expect(opposing.queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('goes from the profile to a match, to a rival and back', async () => {

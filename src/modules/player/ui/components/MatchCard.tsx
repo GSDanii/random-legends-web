@@ -21,11 +21,11 @@ import { Tag } from '#/shared/ui/Tag';
 
 interface MatchCardProps {
   readonly match: Match;
+  // Only your own matches have a page.
   readonly to?: string;
-  readonly showsTeams?: boolean;
 }
 
-export function MatchCard({ match, to, showsTeams = false }: MatchCardProps) {
+export function MatchCard({ match, to }: MatchCardProps) {
   const { t } = useTranslation('player');
   const { language } = useLanguage();
   const { champion, position, startedAt, minions, durationSeconds, highlights } = match;
@@ -121,7 +121,7 @@ export function MatchCard({ match, to, showsTeams = false }: MatchCardProps) {
           )}
         </div>
       </div>
-      {showsTeams && <MatchLineup lineup={match.lineup} />}
+      <MatchLineup lineup={match.lineup} isYours={to !== undefined} />
     </li>
   );
 }

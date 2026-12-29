@@ -19,9 +19,7 @@ export function AccountMatches({ account }: AccountMatchesProps) {
       feed={feed}
       type={type}
       onTypeChange={setType}
-      renderMatch={(match) => (
-        <MatchCard key={match.id} match={match} to={matchPath(match.id)} showsTeams />
-      )}
+      renderMatch={(match) => <MatchCard key={match.id} match={match} to={matchPath(match.id)} />}
     />
   );
 }

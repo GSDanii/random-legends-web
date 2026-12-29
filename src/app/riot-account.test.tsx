@@ -370,6 +370,19 @@ describe('riot account', () => {
     expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeInTheDocument();
   });
 
+  it('goes past an empty page when there are more matches after it', async () => {
+    linked([[match('EUW1_1')], [], [match('EUW1_2')]]);
+    const { user } = await renderProfile();
+    await screen.findByText('Victory');
+
+    await user.click(screen.getByRole('button', { name: 'Load more' }));
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Victory')).toHaveLength(2);
+    });
+    expect(screen.queryByText('No more matches')).not.toBeInTheDocument();
+  });
+
   it('says when to come back, without retrying, and keeps the rest of the profile', async () => {
     let requests = 0;
     linked();
