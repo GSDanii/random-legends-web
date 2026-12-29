@@ -13,6 +13,18 @@ const CHAMPIONS = [103, 86, 99, 222, 22, 122, 64, 412, 157, 81, 1, 89, 54, 254, 
 const BOOTS = [3006, 3020, 3047];
 const ITEMS = [3089, 3031, 3157, 3071, 3065, 3075, 3078, 3094, 3135, 3190];
 const TRINKETS = [3340, 3364];
+// Flash goes with one of these: Ignite, Teleport, Ghost, Exhaust, Barrier.
+const SPELLS = [14, 12, 6, 3, 21];
+const FLASH = 4;
+const SMITE = 11;
+// Every rune page has the four runes of its main tree and two of another.
+const RUNE_PAGES = [
+  { primary: [8000, 8010, 9111, 9104, 8014], secondary: [8400, 8444, 8451] },
+  { primary: [8100, 8112, 8143, 8140, 8135], secondary: [8200, 8226, 8237] },
+  { primary: [8200, 8229, 8226, 8210, 8237], secondary: [8300, 8345, 8347] },
+  { primary: [8400, 8437, 8446, 8473, 8451], secondary: [8000, 9111, 8299] },
+];
+const BANS = [238, 11, 555, 142, 84, 105, 53, 40, 92, 131];
 
 // The player with a null name is hidden by the game.
 const PLAYERS = [
@@ -62,6 +74,53 @@ const pick = (list, index) => list[index % list.length] ?? 0;
  */
 const killsOf = (match, slot) => 2 + ((match * 7 + slot * 3) % 9);
 
+/** @param {number} seed */
+function perks(seed) {
+  const { primary, secondary } = RUNE_PAGES[seed % RUNE_PAGES.length] ?? {};
+  /**
+   * @param {string} description
+   * @param {readonly number[]} runes
+   */
+  const tree = (description, [style, ...selections] = []) => ({
+    description,
+    style,
+    selections: selections.map((perk) => ({ perk })),
+  });
+  return { styles: [tree('primaryStyle', primary), tree('subStyle', secondary)] };
+}
+
+/**
+ * @param {number} match
+ * @param {number} teamId
+ */
+function team(match, teamId) {
+  const win = wins(match, teamId);
+  const rift = pick(QUEUES, match) !== 450;
+  /** @param {number} kills */
+  const taken = (kills) => ({ kills });
+  return {
+    teamId,
+    objectives: {
+      tower: taken(win ? 8 + (match % 3) : 2 + (match % 4)),
+      dragon: taken(rift ? (win ? 3 : 1) : 0),
+      horde: taken(rift ? (win ? 1 : 2) : 0),
+      riftHerald: taken(rift && win ? 1 : 0),
+      baron: taken(rift && win ? 1 : 0),
+    },
+    bans: rift
+      ? [0, 1, 2, 3, 4].map((turn) => ({
+          championId: pick(BANS, match + turn + (teamId === 100 ? 0 : 5)),
+        }))
+      : [],
+  };
+}
+
+/**
+ * @param {number} match
+ * @param {number} teamId
+ */
+const wins = (match, teamId) => (teamId === 100) === (match % 3 !== 1);
+
 /**
  * @param {number} match
  * @param {number} slot
@@ -86,7 +145,7 @@ function participant(match, slot) {
     championId: pick(CHAMPIONS, match + slot),
     teamId,
     teamPosition: queueId === 450 ? '' : (POSITIONS[slot % 5] ?? ''),
-    win: (teamId === 100) === (match % 3 !== 1),
+    win: wins(match, teamId),
     gameEndedInEarlySurrender: false,
     kills,
     deaths,
@@ -102,6 +161,16 @@ function participant(match, slot) {
     item4: pick(ITEMS, seed + 9),
     item5: seed % 2 === 0 ? pick(ITEMS, seed + 1) : 0,
     item6: pick(TRINKETS, seed),
+    champLevel: (support ? 12 : 14) + (seed % 4),
+    summoner1Id: FLASH,
+    summoner2Id: slot % 5 === 1 ? SMITE : pick(SPELLS, seed),
+    perks: perks(seed),
+    largestMultiKill: kills >= 9 ? 3 : kills >= 6 ? 2 : 1,
+    visionScore: (support ? 52 : 14) + (seed % 13),
+    wardsPlaced: (support ? 24 : 7) + (seed % 6),
+    wardsKilled: seed % 7,
+    detectorWardsPlaced: support ? 6 : seed % 4,
+    totalDamageTaken: 15_000 + ((seed * 1_291) % 24_000),
   };
 }
 
@@ -117,6 +186,7 @@ const MATCHES = QUEUES.map((queueId, index) => {
       gameEndTimestamp: start + duration * 1000,
       queueId,
       participants: PLAYERS.map((_, slot) => participant(index, slot)),
+      teams: [100, 200].map((teamId) => team(index, teamId)),
     },
   };
 });

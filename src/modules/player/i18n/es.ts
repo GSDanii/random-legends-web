@@ -1,6 +1,7 @@
 import type { FieldProblem } from '#/modules/player/domain/forms';
 import type { Tier } from '#/modules/player/domain/league';
 import type { MatchMode, MatchResult, MatchType, Position } from '#/modules/player/domain/match';
+import type { Objective } from '#/modules/player/domain/match-detail';
 import type { Platform } from '#/modules/player/domain/riot-account';
 
 const problems: Record<FieldProblem, string> = {
@@ -67,6 +68,15 @@ const results: Record<MatchResult, string> = {
   remake: 'Repetida',
 };
 
+const objectives: Record<Objective, string> = {
+  towers: 'Torres',
+  dragons: 'Dragones',
+  voidgrubs: 'Larvas del vacío',
+  heralds: 'Heraldos',
+  barons: 'Barones',
+  atakhan: 'Atakhan',
+};
+
 const types: Record<MatchType, string> = {
   ranked: 'Clasificatorias',
   normal: 'Normales y ARAM',
@@ -111,12 +121,22 @@ export const playerEs = {
     minions_one: 'súbdito',
     minions_other: 'súbditos',
     items: 'Objetos',
+    level: 'Nivel',
+    loadout: 'Hechizos y runas',
+    vision: 'visión',
   },
   highlights: {
     damage: 'Más daño',
     gold: 'Más oro',
     kills: 'Más asesinatos',
     assists: 'Más asistencias',
+    vision: 'Más visión',
+  },
+  multiKills: {
+    double: 'Doble asesinato',
+    triple: 'Triple asesinato',
+    quadra: 'Cuádruple asesinato',
+    penta: 'Pentakill',
   },
   form: {
     games_one: 'Última partida',
@@ -139,6 +159,8 @@ export const playerEs = {
     backToMatch: 'Volver a la partida',
     yourTeam: 'Tu equipo',
     enemyTeam: 'Equipo rival',
+    theirTeam: 'Su equipo',
+    opposingTeam: 'Equipo contrario',
     team: 'Equipo {{number}}',
     you: 'Tú',
     hidden: 'Jugador oculto',
@@ -147,7 +169,17 @@ export const playerEs = {
     gold: 'oro',
     damage: 'daño',
     unlinked: 'Enlaza tu cuenta de Riot desde el perfil para ver tus partidas.',
+    details: 'Más datos de {{player}}',
+    objectives: 'Objetivos',
+    bans: 'Bloqueos',
+    runes: 'Runas',
+    unknownRune: 'Runa desconocida',
+    wardsPlaced: 'centinelas puestos',
+    wardsKilled: 'centinelas destruidos',
+    controlWards: 'centinelas de control',
+    damageTaken: 'daño recibido',
   },
+  objectives,
   types,
   results,
   modes,

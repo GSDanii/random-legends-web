@@ -1,3 +1,4 @@
+import type { LineupPlayer, MatchPicture } from '#/modules/player/domain/match';
 import type { Participant } from '#/modules/player/domain/match-detail';
 import type { UserDto } from '#/modules/auth/infra/auth.dto';
 import type { RandomBuildDto } from '#/modules/build/infra/build.dto';
@@ -127,12 +128,46 @@ export const match = (id: string, changes: Partial<MatchDto> = {}): MatchDto => 
   assists: 9,
   minions: 201,
   items: [{ id: 1, name: 'Ahri Boots', imageUrl: 'https://images.test/item-1.png' }],
+  level: 16,
+  spells: [
+    { id: 4, name: 'Flash', imageUrl: 'https://images.test/Flash.png' },
+    { id: 14, name: 'Ignite', imageUrl: 'https://images.test/Ignite.png' },
+  ],
+  runes: {
+    keystone: { id: 8112, name: 'Electrocute', imageUrl: 'https://images.test/Electrocute.png' },
+    secondary: { id: 8200, name: 'Sorcery', imageUrl: 'https://images.test/Sorcery.png' },
+  },
+  damage: 24_000,
+  gold: 12_000,
+  visionScore: 21,
+  largestMultiKill: 1,
+  killParticipation: 0.6,
+  highlights: [],
+  lineup: [],
   durationSeconds: 1865,
   startedAt: '2026-04-15T18:30:00.000Z',
   ...changes,
 });
 
+export const lineupPlayer = (
+  number: number,
+  changes: Partial<LineupPlayer> = {},
+): LineupPlayer => ({
+  number,
+  team: 100,
+  riotId: { gameName: `Player ${String(number)}`, tagLine: 'TEST' },
+  champion: { id: 'Garen', name: 'Garen', imageUrl: 'https://images.test/Garen.png' },
+  isOwner: false,
+  ...changes,
+});
+
 export const matchPage = (items: readonly MatchDto[]) => ({ items, page: 1, pageSize: 5 });
+
+const picture = (id: number, name: string): MatchPicture => ({
+  id,
+  name,
+  imageUrl: `https://images.test/${name}.png`,
+});
 
 export const participant = (number: number, changes: Partial<Participant> = {}): Participant => ({
   number,
@@ -150,6 +185,24 @@ export const participant = (number: number, changes: Partial<Participant> = {}):
   damage: 10_000,
   gold: 9000,
   items: [{ id: 1, name: 'Garen Boots', imageUrl: 'https://images.test/item-1.png' }],
+  spells: [{ id: 4, name: 'Flash', imageUrl: 'https://images.test/Flash.png' }],
+  runes: {
+    primary: {
+      style: picture(8000, 'Precision'),
+      selections: [picture(8010, 'Conqueror'), picture(9111, 'Triumph')],
+    },
+    secondary: {
+      style: picture(8400, 'Resolve'),
+      selections: [picture(8444, 'Second Wind')],
+    },
+  },
+  level: 15,
+  visionScore: 17,
+  wardsPlaced: 11,
+  wardsKilled: 3,
+  controlWards: 2,
+  damageTaken: 28_000,
+  largestMultiKill: 1,
   ...changes,
 });
 
@@ -163,5 +216,6 @@ export const matchDetail = (
   durationSeconds: 1865,
   startedAt: '2026-04-15T18:30:00.000Z',
   participants,
+  teams: null,
   ...changes,
 });

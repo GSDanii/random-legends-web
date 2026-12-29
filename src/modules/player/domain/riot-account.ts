@@ -18,6 +18,13 @@ export const PLATFORMS = [
 
 export type Platform = (typeof PLATFORMS)[number];
 
+export interface RiotId {
+  readonly gameName: string;
+  readonly tagLine: string;
+}
+
+export const riotIdText = ({ gameName, tagLine }: RiotId): string => `${gameName}#${tagLine}`;
+
 export interface RiotAccountInput {
   readonly gameName: string;
   readonly tagLine: string;

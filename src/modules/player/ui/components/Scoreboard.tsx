@@ -26,7 +26,7 @@ export function Scoreboard({ match }: ScoreboardProps) {
   const title = result ? t(($) => $.results[result]) : t(($) => $.match.title);
   const mode = modeOf(match.queueId);
   const modeName = t(($) => $.modes[mode]);
-  const teams = teamsOf(participants);
+  const teams = teamsOf(match);
   const highestDamage = highestDamageOf(participants);
   useDocumentTitle(`${title} · ${modeName}`);
   const art = useChampionArt(you?.champion?.id ?? null);

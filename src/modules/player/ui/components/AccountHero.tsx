@@ -1,4 +1,4 @@
-import { riotIdText } from '#/modules/player/domain/match-detail';
+import { riotIdText } from '#/modules/player/domain/riot-account';
 import type { RiotAccount } from '#/modules/player/domain/riot-account';
 import { useRiotMatches } from '#/modules/player/hooks/use-riot-matches';
 import { PlayerHero } from '#/modules/player/ui/components/PlayerHero';

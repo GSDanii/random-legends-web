@@ -5,6 +5,7 @@ const PATHS = {
   chat: 'M4 5h16v11H9l-5 4Z',
   user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c1-5 4-7 8-7s7 2 8 7',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4',
+  chevron: 'm6 9 6 6 6-6',
 };
 
 export type IconName = keyof typeof PATHS;

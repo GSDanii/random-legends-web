@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Team } from '#/modules/player/domain/match-detail';
 import { ParticipantRow } from '#/modules/player/ui/components/ParticipantRow';
+import { TeamFacts } from '#/modules/player/ui/components/TeamFacts';
 import { TONES } from '#/modules/player/ui/components/result-styles';
 import { Tag } from '#/shared/ui/Tag';
 
@@ -24,6 +25,7 @@ export function TeamSection({ matchId, team, title, highestDamage }: TeamSection
         <Tag tone={TONES[result]}>{t(($) => $.results[result])}</Tag>
         <p className="ml-auto text-muted tabular-nums">{[kills, deaths, assists].join(' / ')}</p>
       </div>
+      <TeamFacts team={team} />
       <ul className="flex flex-col gap-0.5 max-wide:gap-2">
         {participants.map((participant) => (
           <ParticipantRow

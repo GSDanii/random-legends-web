@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { participantNumberOf, riotIdText } from '#/modules/player/domain/match-detail';
+import { participantNumberOf } from '#/modules/player/domain/match-detail';
+import { riotIdText } from '#/modules/player/domain/riot-account';
 import type { RiotAccount } from '#/modules/player/domain/riot-account';
 import { useParticipant } from '#/modules/player/hooks/use-participant';
 import { BackLink } from '#/modules/player/ui/components/BackLink';
