@@ -1,0 +1,89 @@
+name: random-legends-e2e
+
+# Throwaway values for this environment only.
+x-api: &api
+  image: random-legends-e2e-api:local
+  environment: &api-environment
+    NODE_ENV: production
+    DATABASE_URL: postgres://random_legends:random_legends@db:5432/random_legends
+    DATA_DRAGON_URL: https://ddragon.leagueoflegends.com
+    JWT_SECRET: e2e-only-secret-not-used-anywhere-else
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: random_legends
+      POSTGRES_PASSWORD: random_legends
+      POSTGRES_DB: random_legends
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, so the temporary server used during initialisation does not count.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    <<: *api
+    build:
+      context: ${API_CONTEXT:-https://github.com/GSDanii/random-legends-api.git#dev}
+    command:
+      ['node', 'node_modules/typeorm/cli.js', 'migration:run', '-d', 'dist/database/data-source.js']
+    depends_on:
+      db:
+        condition: service_healthy
+
+  sync:
+    <<: *api
+    pull_policy: never
+    command: ['node', 'dist/commands/champion/sync-catalog.js']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  riot:
+    image: node:24-alpine
+    command: ['node', '/stub/riot-stub.mjs']
+    volumes:
+      - ./riot-stub.mjs:/stub/riot-stub.mjs:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:4000/health']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  api:
+    <<: *api
+    pull_policy: never
+    environment:
+      <<: *api-environment
+      PORT: 3000
+      # The tests create many accounts from a single address.
+      AUTH_RATE_LIMIT: 100000
+      RIOT_RATE_LIMIT: 100000
+      RIOT_API_KEY: e2e-fake-key
+      RIOT_API_URL: http://riot:4000/{host}
+    depends_on:
+      sync:
+        condition: service_completed_successfully
+      riot:
+        condition: service_healthy
+
+  web:
+    image: random-legends-e2e-web:local
+    build:
+      context: ..
+    ports:
+      - '127.0.0.1:8090:8080'
+    environment:
+      API_ORIGIN: http://api:3000
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:8080/']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    depends_on:
+      api:
+        condition: service_healthy

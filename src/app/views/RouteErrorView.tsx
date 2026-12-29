@@ -11,8 +11,8 @@ export function RouteErrorView() {
 
   return (
     <Container>
-      <div className="pt-36 pb-12">
-        <h1 className="text-5xl">{t(($) => $.routeError.title)}</h1>
+      <div className="flex flex-col gap-4">
+        <h1>{t(($) => $.routeError.title)}</h1>
         <ErrorState
           code={error instanceof ApiError ? error.code : 'unexpected'}
           onRetry={reloadPage}

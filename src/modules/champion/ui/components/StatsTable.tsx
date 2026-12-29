@@ -13,7 +13,7 @@ export function StatsTable({ champion, rival }: StatsTableProps) {
   const format = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 3 });
 
   return (
-    <table className="w-full text-left">
+    <table className="w-full text-left wrap-anywhere">
       <thead>
         <tr className="border-b border-line">
           <th scope="col" className="py-2">
@@ -34,7 +34,7 @@ export function StatsTable({ champion, rival }: StatsTableProps) {
       <tbody>
         {STAT_NAMES.map((stat) => (
           <tr key={stat} className="border-b border-line">
-            <th scope="row" className="py-2 font-normal">
+            <th scope="row" className="py-2 font-normal text-muted">
               {t(($) => $.stats[stat])}
             </th>
             {champions.map(({ id, stats }) => (

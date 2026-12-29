@@ -6,15 +6,23 @@ interface ErrorStateProps {
   readonly code: ApiErrorCode;
   readonly onRetry: () => void;
   readonly retryLabel?: string;
+  readonly retryAfterSeconds?: number | null;
 }
 
-export function ErrorState({ code, onRetry, retryLabel }: ErrorStateProps) {
+export function ErrorState({
+  code,
+  onRetry,
+  retryLabel,
+  retryAfterSeconds = null,
+}: ErrorStateProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col items-start gap-4 py-6">
-      <p role="alert" className="text-lg">
+    <div className="flex flex-col items-start gap-3 panel">
+      <p role="alert" className="text-base">
         {t(($) => $.errors[code])}
+        {retryAfterSeconds !== null &&
+          ` ${t(($) => $.common.retryAfter, { count: retryAfterSeconds })}`}
       </p>
       <Button onClick={onRetry}>{retryLabel ?? t(($) => $.common.retry)}</Button>
     </div>

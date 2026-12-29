@@ -1,11 +1,13 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { getRandomBuild } from '#/modules/build/infra/build-repository';
 import type { ChampionTag } from '#/modules/champion/domain/champion';
 
 export function useRandomBuild(tag: ChampionTag | null) {
+  const queryClient = useQueryClient();
+  const queryKey = ['random-build', tag];
   const { data, error, isFetching, refetch } = useQuery({
-    queryKey: ['random-build', tag],
+    queryKey,
     queryFn: async ({ signal }) => await getRandomBuild(tag, signal),
     // The build only changes when it is asked for, also after leaving the page.
     staleTime: Infinity,
@@ -26,6 +28,10 @@ export function useRandomBuild(tag: ChampionTag | null) {
     draw: (): void => {
       // A second press while drawing joins the request already in flight.
       void refetch({ cancelRefetch: false });
+    },
+    // For leaving the page: a draw started here would be cancelled, so the next one asks for it.
+    discard: (): void => {
+      queryClient.removeQueries({ queryKey, exact: true });
     },
   };
 }

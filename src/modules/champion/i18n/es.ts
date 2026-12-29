@@ -58,6 +58,13 @@ export const championEs = {
     skins: 'Aspectos',
     notFound: 'Campeón no encontrado',
     back: 'Ver todos los campeones',
+    posts: 'Publicaciones con {{name}}',
+  },
+  favourite: {
+    label: 'Favorito',
+    signIn: 'Entra para marcar favoritos',
+    failed: 'No se ha podido guardar el favorito.',
+    empty: 'Todavía no tienes campeones favoritos.',
   },
   compare: {
     title: 'Estadísticas y comparador',

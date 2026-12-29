@@ -24,3 +24,23 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: docker build .
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run e2e:up
+      - run: npm run test:e2e
+      - if: failure()
+        run: docker compose -f e2e/compose.yaml logs api
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report

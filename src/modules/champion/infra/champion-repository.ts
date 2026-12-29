@@ -31,3 +31,29 @@ export async function getChampionRotation(
   const { data } = await httpClient.get<ChampionRotationDto>('/champion-rotation', { signal });
   return data.champions;
 }
+
+const FAVOURITES = '/users/me/favourite-champions';
+const FAVOURITES_PER_PAGE = 100;
+
+export async function getFavouriteChampions(
+  signal: AbortSignal,
+): Promise<readonly ChampionSummary[]> {
+  const favourites: ChampionSummary[] = [];
+
+  for (let page = 1; ; page += 1) {
+    const { data } = await httpClient.get<ChampionPageDto>(FAVOURITES, {
+      params: { page, pageSize: FAVOURITES_PER_PAGE },
+      signal,
+    });
+    favourites.push(...data.items);
+    if (data.items.length === 0 || favourites.length >= data.total) return favourites;
+  }
+}
+
+export async function addFavouriteChampion(id: string): Promise<void> {
+  await httpClient.put(`${FAVOURITES}/${id}`);
+}
+
+export async function removeFavouriteChampion(id: string): Promise<void> {
+  await httpClient.delete(`${FAVOURITES}/${id}`);
+}

@@ -53,6 +53,13 @@ export const championEn: ChampionMessages = {
     skins: 'Skins',
     notFound: 'Champion not found',
     back: 'See all champions',
+    posts: 'Posts with {{name}}',
+  },
+  favourite: {
+    label: 'Favourite',
+    signIn: 'Sign in to add favourites',
+    failed: 'The favourite could not be saved.',
+    empty: 'You have no favourite champions yet.',
   },
   compare: {
     title: 'Stats and comparison',

@@ -5,6 +5,7 @@ export const buildEs = {
   total: 'Oro total',
   another: 'Otra build',
   champion: 'Ver la ficha del campeón',
+  publish: 'Publicar esta build',
 };
 
 export type BuildMessages = typeof buildEs;

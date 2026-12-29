@@ -45,9 +45,16 @@ export function RivalResults({ search, championId }: RivalResultsProps) {
           <Link
             to={`?vs=${id}`}
             replace
-            className="flex min-h-11 items-center gap-2 border border-line pr-3 font-semibold hover:border-fg"
+            className="flex min-h-11 items-center gap-2 rounded-md bg-tint pr-3 font-semibold text-on-tint hover:bg-tint-hover"
           >
-            <img src={imageUrl} alt="" width={44} height={44} loading="lazy" className="size-11" />
+            <img
+              src={imageUrl}
+              alt=""
+              width={44}
+              height={44}
+              loading="lazy"
+              className="size-11 rounded-l-md"
+            />
             <span lang="en">{name}</span>
           </Link>
         </li>
