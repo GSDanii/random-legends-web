@@ -47,6 +47,21 @@ for (const viewport of VIEWPORTS) {
       await checkPages(page, [...PUBLIC_PAGES.slice(0, 5), ...pages]);
     });
 
+    test('the open data of a player has no violations', async ({ page, request }) => {
+      const { account } = await seedPages(request);
+      await signIn(page, account);
+      await page.goto(`/profile/matches/${MATCH_ID}`);
+      await page
+        .getByRole('button', { name: /^More about/ })
+        .first()
+        .click();
+      await expect(page.getByText('damage taken')).toBeVisible();
+
+      await expectNoViolations(page, 'open player');
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(viewport.width);
+    });
+
     test('form errors and confirmations have no violations', async ({
       page,
       request,

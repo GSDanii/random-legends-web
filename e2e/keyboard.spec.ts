@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { apiAccount, PASSWORD, passwordField } from './helpers';
+import { apiAccount, MATCH_ID, PASSWORD, passwordField, RIVAL_RIOT_ID, signIn } from './helpers';
 
 const MAX_TABS = 30;
 
@@ -43,4 +43,21 @@ test('signs in and publishes without a mouse', async ({ page, request }) => {
     page.getByRole('heading', { level: 1, name: 'Written with the keyboard' }),
   ).toBeVisible();
   await expect(page.getByRole('main')).toBeFocused();
+});
+
+test('opens the data of a player without a mouse', async ({ page, request }) => {
+  const account = await apiAccount(request);
+  await account.linkRiotAccount();
+  await signIn(page, account);
+  await page.goto(`/profile/matches/${MATCH_ID}`);
+  const toggle = page.getByRole('button', { name: `More about ${RIVAL_RIOT_ID}` });
+  await expect(toggle).toBeVisible();
+
+  await tabTo(page, toggle);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('damage taken')).toBeVisible();
+  await expect(toggle).toBeFocused();
+
+  await page.keyboard.press('Space');
+  await expect(page.getByText('damage taken')).toHaveCount(0);
 });
